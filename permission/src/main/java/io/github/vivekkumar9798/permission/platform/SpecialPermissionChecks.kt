@@ -17,6 +17,7 @@ import android.view.accessibility.AccessibilityManager
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
 import io.github.vivekkumar9798.permission.engine.SpecialState
+import io.github.vivekkumar9798.permission.model.ApiLevel
 import io.github.vivekkumar9798.permission.model.Permission
 import io.github.vivekkumar9798.permission.model.SpecialKind
 
@@ -66,11 +67,13 @@ internal object SpecialPermissionChecks {
 
     private fun usageStats(context: Context): SpecialState {
         val appOps = context.getSystemService(AppOpsManager::class.java) ?: return SpecialState.NOT_GRANTED
-        val mode = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-            appOps.unsafeCheckOpNoThrow(AppOpsManager.OPSTR_GET_USAGE_STATS, Process.myUid(), context.packageName)
+        val op = AppOpsManager.OPSTR_GET_USAGE_STATS
+        val mode = if (Build.VERSION.SDK_INT in Build.VERSION_CODES.Q until ApiLevel.API_37) {
+            @Suppress("DEPRECATION")
+            appOps.unsafeCheckOpNoThrow(op, Process.myUid(), context.packageName)
         } else {
             @Suppress("DEPRECATION")
-            appOps.checkOpNoThrow(AppOpsManager.OPSTR_GET_USAGE_STATS, Process.myUid(), context.packageName)
+            appOps.checkOpNoThrow(op, Process.myUid(), context.packageName)
         }
         return when (mode) {
             AppOpsManager.MODE_ALLOWED -> SpecialState.GRANTED

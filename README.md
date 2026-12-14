@@ -32,9 +32,9 @@ All clips are from the sample app in this repo, running on Android 16.
 repositories { maven("https://jitpack.io") }
 
 dependencies {
-    implementation("com.github.vivekkumar9798:VRPermission:1.0.0")
-    implementation("com.github.vivekkumar9798:VRPermission-ui:1.0.0")
-    implementation("com.github.vivekkumar9798:VRPermission-compose:1.0.0")
+    implementation("com.github.vivekkumar9798.VRPermission:VRPermission:1.0.1")
+    implementation("com.github.vivekkumar9798.VRPermission:VRPermission-ui:1.0.1")
+    implementation("com.github.vivekkumar9798.VRPermission:VRPermission-compose:1.0.1")
 }
 ```
 
