@@ -43,6 +43,9 @@ dependencies {
     implementation(project(":permission"))
     implementation(project(":permission-ui"))
     implementation(project(":permission-compose"))
+    // Apps that use the published AAR get these checks from its lint.jar. A project
+    // dependency does not pass lintPublish on, so the sample app adds them here.
+    lintChecks(project(":permission-lint"))
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.compose.material3)
     implementation(libs.androidx.activity.compose)

@@ -3,6 +3,7 @@ plugins {
     alias(libs.plugins.android.application) apply false
     alias(libs.plugins.android.library) apply false
     alias(libs.plugins.kotlin.compose) apply false
+    alias(libs.plugins.kotlin.jvm) apply false
     alias(libs.plugins.binary.compatibility.validator)
 }
 
@@ -12,7 +13,7 @@ plugins {
 // The validator plugin only hooks into the standalone kotlin-android plugin, which AGP 9's
 // built-in Kotlin no longer applies, so its tasks are registered here by hand.
 apiValidation {
-    ignoredProjects += "app"
+    ignoredProjects += listOf("app", "permission-lint")
     nonPublicMarkers += "kotlin.PublishedApi"
 }
 

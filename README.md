@@ -323,6 +323,8 @@ Declare every permission you request, exactly as you would without this library.
 
 The library itself declares no permissions and no hardware features.
 
+The library also ships a lint check, `VRPermissionNotDeclared`, that catches this at build time. It warns when your code uses a `Permission` constant or group whose manifest permission is missing. It checks every API level from your `minSdk` up, using your `targetSdk`, so it also catches permissions that only newer Android versions need (such as `POST_NOTIFICATIONS` or `READ_MEDIA_IMAGES`) and `maxSdkVersion` limits that end too early. It runs with `./gradlew lint` and in Android Studio, with no setup.
+
 ## Docs
 
 - [Compatibility matrix](docs/COMPATIBILITY_MATRIX.md): what each permission maps to on each Android version.
@@ -344,7 +346,7 @@ You can start a request from adb with `adb shell am start -n com.tecorb.vrpermis
 ## Tests
 
 ```
-./gradlew :permission:testDebugUnitTest :permission-ui:testDebugUnitTest :permission-compose:testDebugUnitTest
+./gradlew :permission:testDebugUnitTest :permission-ui:testDebugUnitTest :permission-compose:testDebugUnitTest :permission-lint:test
 ./gradlew :permission:connectedDebugAndroidTest
 ./gradlew apiCheck
 ```
@@ -352,6 +354,7 @@ You can start a request from adb with `adb shell am start -n com.tecorb.vrpermis
 - The core unit tests (JVM and Robolectric) cover the state machine, status evaluation, the per-version catalog, persistence, the Settings intents and the translations.
 - The `-ui` tests show the dialog, bottom sheet and full-screen prompts in an Activity and check their text, buttons, chips, callbacks and language.
 - The `-compose` tests cover `rememberPermissionState` and the other state holders: results, prompts, cancelling, custom prompts, language and a request that survives state restoration.
+- The `permission-lint` tests cover the manifest check across API levels, `maxSdkVersion`, Settings-based permissions and groups. A test in `:permission` keeps the check's table in step with the permission catalog; after changing the catalog, run `./gradlew :permission:testDebugUnitTest --tests '*LintTableTest*' -PupdateLintTable`.
 - `apiCheck` compares each library's public API with its `api/*.api` file. If you change the public API on purpose, run `./gradlew apiDump` and commit the updated file.
 - The instrumented tests run the real host Fragment on a device. They cover:
   - permissions that need no dialog on the device's version;

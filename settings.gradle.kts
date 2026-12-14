@@ -28,3 +28,4 @@ include(":permission")
 include(":permission-ui")
 include(":permission-compose")
  
+include(":permission-lint")
