@@ -32,9 +32,9 @@ All clips and screenshots are from the sample app in this repo, running on Andro
 repositories { maven("https://jitpack.io") }
 
 dependencies {
-    implementation("com.github.vivekkumar9798.VRPermission:VRPermission:1.0.3")
-    implementation("com.github.vivekkumar9798.VRPermission:VRPermission-ui:1.0.3")
-    implementation("com.github.vivekkumar9798.VRPermission:VRPermission-compose:1.0.3")
+    implementation("com.github.vivekkumar9798.VRPermission:VRPermission:1.1.0")
+    implementation("com.github.vivekkumar9798.VRPermission:VRPermission-ui:1.1.0")
+    implementation("com.github.vivekkumar9798.VRPermission:VRPermission-compose:1.1.0")
 }
 ```
 

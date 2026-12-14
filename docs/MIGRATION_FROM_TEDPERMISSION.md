@@ -5,8 +5,8 @@ This guide moves an app from TedPermission (`com.gun0912.tedpermission`) and han
 ## 1. Dependencies and manifest
 
 ```kotlin
-implementation("com.github.vivekkumar9798.VRPermission:VRPermission:1.0.3")
-implementation("com.github.vivekkumar9798.VRPermission:VRPermission-ui:1.0.3")
+implementation("com.github.vivekkumar9798.VRPermission:VRPermission:1.1.0")
+implementation("com.github.vivekkumar9798.VRPermission:VRPermission-ui:1.1.0")
 ```
 
 When you remove the TedPermission module, check your app manifest. TedPermission's own manifest added these entries to every app that used it:
