@@ -10,7 +10,7 @@ import androidx.annotation.DrawableRes
 import androidx.annotation.StyleRes
 import io.github.vivekkumar9798.permission.ui.material.R
 
-class FullScreenPermissionUi @JvmOverloads constructor(
+public class FullScreenPermissionUi @JvmOverloads constructor(
     @StyleRes private val themeRes: Int = R.style.VRPermission_Theme_FullScreen,
     @DrawableRes private val iconRes: Int = 0,
     private val prompts: Set<Class<out PermissionPrompt>> = setOf(

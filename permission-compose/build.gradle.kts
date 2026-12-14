@@ -53,6 +53,7 @@ android {
 
 
 kotlin {
+    explicitApi()
     coreLibrariesVersion = libs.versions.libKotlin.get()
     compilerOptions {
         languageVersion.set(org.jetbrains.kotlin.gradle.dsl.KotlinVersion.KOTLIN_2_1)
@@ -72,6 +73,10 @@ dependencies {
     implementation(libs.lib.lifecycle.runtime.compose)
 
     testImplementation(libs.junit)
+    testImplementation(libs.robolectric)
+    testImplementation(libs.androidx.test.core)
+    testImplementation(platform(libs.androidx.compose.bom))
+    testImplementation(libs.androidx.compose.ui.test.junit4)
 
     androidTestImplementation(platform(libs.androidx.compose.bom))
     androidTestImplementation(libs.androidx.compose.ui.test.junit4)

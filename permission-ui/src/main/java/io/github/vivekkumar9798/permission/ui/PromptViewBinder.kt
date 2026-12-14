@@ -30,14 +30,22 @@ internal object PromptViewBinder {
         view.findViewById<TextView>(R.id.vrp_message).text = PromptDefaults.message(context, prompt)
         bindChips(context, view.findViewById(R.id.vrp_chips), prompt)
 
+        // One answer per prompt: once any button is tapped, the others do nothing.
+        var answered = false
+        fun answer(action: () -> Unit) {
+            if (answered) return
+            answered = true
+            onAnyClick()
+            action()
+        }
         bind(view.findViewById(R.id.vrp_positive), PromptDefaults.positive(context, prompt)) {
-            onAnyClick(); PromptDefaults.onPositive(prompt, callback)
+            answer { PromptDefaults.onPositive(prompt, callback) }
         }
         bind(view.findViewById(R.id.vrp_settings), PromptDefaults.settings(context, prompt)) {
-            onAnyClick(); callback.openSettings()
+            answer(callback::openSettings)
         }
         bind(view.findViewById(R.id.vrp_negative), PromptDefaults.negative(context, prompt)) {
-            onAnyClick(); callback.cancel()
+            answer(callback::cancel)
         }
         PromptAnimator.animateIn(view, view.findViewById(R.id.vrp_icon_container))
         return view
@@ -50,7 +58,7 @@ internal object PromptViewBinder {
         }
         prompt.permissions.forEach { permission ->
             group.addView(Chip(context).apply {
-                text = permission.label
+                text = permission.label(context)
                 setChipIconResource(PermissionIcons.iconFor(permission))
                 isChipIconVisible = true
                 isClickable = false
@@ -67,11 +75,6 @@ internal object PromptViewBinder {
         }
         button.text = text
         PromptAnimator.pressFeedback(button)
-        var clicked = false
-        button.setOnClickListener {
-            if (clicked) return@setOnClickListener
-            clicked = true
-            action()
-        }
+        button.setOnClickListener { action() }
     }
 }

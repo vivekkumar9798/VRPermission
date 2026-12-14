@@ -5,9 +5,9 @@ import io.github.vivekkumar9798.permission.R
 import io.github.vivekkumar9798.permission.model.Permission
 import io.github.vivekkumar9798.permission.model.SpecialKind
 
-object PermissionIcons {
+public object PermissionIcons {
     @DrawableRes
-    fun iconFor(permission: Permission): Int = when (permission) {
+    public fun iconFor(permission: Permission): Int = when (permission) {
         is Permission.Special -> when (permission.kind) {
             SpecialKind.OVERLAY -> R.drawable.vrp_ic_layers
             SpecialKind.EXACT_ALARM -> R.drawable.vrp_ic_alarm
@@ -39,7 +39,7 @@ object PermissionIcons {
     }
 
     @DrawableRes
-    fun iconFor(prompt: PermissionPrompt): Int {
+    public fun iconFor(prompt: PermissionPrompt): Int {
         val icons = prompt.permissions.map(::iconFor).distinct()
         return if (icons.size == 1) icons.first() else R.drawable.vrp_ic_shield
     }

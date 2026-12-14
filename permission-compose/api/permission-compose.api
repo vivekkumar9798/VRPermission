@@ -1,0 +1,47 @@
+public final class io/github/vivekkumar9798/permission/compose/ComposableSingletons$PermissionPromptsKt {
+	public static final field INSTANCE Lio/github/vivekkumar9798/permission/compose/ComposableSingletons$PermissionPromptsKt;
+	public fun <init> ()V
+	public final fun getLambda$775471660$permission_compose ()Lkotlin/jvm/functions/Function4;
+}
+
+public final class io/github/vivekkumar9798/permission/compose/PermissionFlowState : io/github/vivekkumar9798/permission/core/PermissionFlowController$Host {
+	public static final field $stable I
+	public final fun cancel ()V
+	public fun dismissPrompt ()V
+	public final fun getAllGranted ()Z
+	public final fun getAllUsable ()Z
+	public final fun getLastResult ()Lio/github/vivekkumar9798/permission/model/PermissionResult;
+	public final fun getPermissions ()Ljava/util/List;
+	public final fun getPrompt ()Lio/github/vivekkumar9798/permission/ui/PermissionPrompt;
+	public final fun getPromptCallback ()Lio/github/vivekkumar9798/permission/ui/PromptCallback;
+	public final fun getRequiresSettings ()Z
+	public final fun getShouldShowRationale ()Z
+	public final fun getStatus ()Lio/github/vivekkumar9798/permission/model/PermissionStatus;
+	public final fun getStatuses ()Ljava/util/Map;
+	public final fun isRequesting ()Z
+	public final fun launchRequest (Lio/github/vivekkumar9798/permission/model/PermissionOptions;Ljava/lang/String;)V
+	public static synthetic fun launchRequest$default (Lio/github/vivekkumar9798/permission/compose/PermissionFlowState;Lio/github/vivekkumar9798/permission/model/PermissionOptions;Ljava/lang/String;ILjava/lang/Object;)V
+	public fun launchRuntime ([Ljava/lang/String;)V
+	public fun launchSettings (Landroid/content/Intent;)V
+	public fun onFinished (Lio/github/vivekkumar9798/permission/model/PermissionResult;)V
+	public fun onIdle ()V
+	public fun onStateChanged ()V
+	public final fun openAppSettings ()Z
+	public final fun openSettings (Lio/github/vivekkumar9798/permission/model/Permission;)Z
+	public static synthetic fun openSettings$default (Lio/github/vivekkumar9798/permission/compose/PermissionFlowState;Lio/github/vivekkumar9798/permission/model/Permission;ILjava/lang/Object;)Z
+	public final fun refresh ()V
+	public fun showPrompt (Lio/github/vivekkumar9798/permission/ui/PermissionPrompt;Lio/github/vivekkumar9798/permission/ui/PromptCallback;)V
+}
+
+public final class io/github/vivekkumar9798/permission/compose/PermissionFlowStateKt {
+	public static final fun rememberMultiplePermissionsState (Ljava/util/List;Lio/github/vivekkumar9798/permission/model/PermissionOptions;Lkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;II)Lio/github/vivekkumar9798/permission/compose/PermissionFlowState;
+	public static final fun rememberPermissionFlowState (Ljava/util/List;Lio/github/vivekkumar9798/permission/model/PermissionOptions;Lkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;II)Lio/github/vivekkumar9798/permission/compose/PermissionFlowState;
+	public static final fun rememberPermissionState (Lio/github/vivekkumar9798/permission/model/Permission;Lio/github/vivekkumar9798/permission/model/PermissionOptions;Lkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;II)Lio/github/vivekkumar9798/permission/compose/PermissionFlowState;
+	public static final fun rememberPermissionStatus (Lio/github/vivekkumar9798/permission/model/Permission;Landroidx/compose/runtime/Composer;I)Lio/github/vivekkumar9798/permission/model/PermissionStatus;
+}
+
+public final class io/github/vivekkumar9798/permission/compose/PermissionPromptsKt {
+	public static final fun DefaultPermissionPrompt (Lio/github/vivekkumar9798/permission/ui/PermissionPrompt;Lio/github/vivekkumar9798/permission/ui/PromptCallback;Landroidx/compose/runtime/Composer;I)V
+	public static final fun PermissionPrompts (Lio/github/vivekkumar9798/permission/compose/PermissionFlowState;Lkotlin/jvm/functions/Function4;Landroidx/compose/runtime/Composer;II)V
+}
+

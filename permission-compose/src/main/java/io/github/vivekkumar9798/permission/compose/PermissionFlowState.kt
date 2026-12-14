@@ -31,8 +31,8 @@ import io.github.vivekkumar9798.permission.ui.PermissionPrompt
 import io.github.vivekkumar9798.permission.ui.PromptCallback
 
 @Stable
-class PermissionFlowState internal constructor(
-    val permissions: List<Permission>,
+public class PermissionFlowState internal constructor(
+    public val permissions: List<Permission>,
     private val context: Context,
     internal var savedFlow: Bundle?,
 ) : PermissionFlowController.Host {
@@ -49,39 +49,39 @@ class PermissionFlowState internal constructor(
     private val controller = PermissionFlowController(context, { activity }, this).also { it.restoreState(savedFlow) }
     private var resumePending = savedFlow != null
 
-    var statuses: Map<Permission, PermissionStatus> by mutableStateOf(evaluate())
+    public var statuses: Map<Permission, PermissionStatus> by mutableStateOf(evaluate())
         private set
 
-    var prompt: PermissionPrompt? by mutableStateOf(null)
+    public var prompt: PermissionPrompt? by mutableStateOf(null)
         private set
 
-    var promptCallback: PromptCallback? by mutableStateOf(null)
+    public var promptCallback: PromptCallback? by mutableStateOf(null)
         private set
 
-    var lastResult: PermissionResult? by mutableStateOf(null)
+    public var lastResult: PermissionResult? by mutableStateOf(null)
         private set
 
-    var isRequesting: Boolean by mutableStateOf(controller.isActive)
+    public var isRequesting: Boolean by mutableStateOf(controller.isActive)
         private set
 
-    val allGranted: Boolean get() = statuses.values.all { it.isGranted }
+    public val allGranted: Boolean get() = statuses.values.all { it.isGranted }
 
-    val allUsable: Boolean get() = statuses.values.all { it.isUsable }
+    public val allUsable: Boolean get() = statuses.values.all { it.isUsable }
 
-    val status: PermissionStatus get() = statuses.getValue(permissions.first())
+    public val status: PermissionStatus get() = statuses.getValue(permissions.first())
 
-    val shouldShowRationale: Boolean
+    public val shouldShowRationale: Boolean
         get() = statuses.values.any { (it as? PermissionStatus.Denied)?.shouldShowRationale == true }
 
-    val requiresSettings: Boolean get() = statuses.values.any { it.requiresSettings }
+    public val requiresSettings: Boolean get() = statuses.values.any { it.requiresSettings }
 
-    fun launchRequest(options: PermissionOptions = this.options, tag: String? = null) {
+    public fun launchRequest(options: PermissionOptions = this.options, tag: String? = null) {
         if (controller.isBusy) return
         resumePending = false
         controller.start(PermissionRequest(permissions, options, tag))
     }
 
-    fun cancel() {
+    public fun cancel() {
         controller.cancel()
         prompt = null
         promptCallback = null
@@ -89,11 +89,11 @@ class PermissionFlowState internal constructor(
         refresh()
     }
 
-    fun openAppSettings(): Boolean = VRPermission.openAppSettings(activity ?: context)
+    public fun openAppSettings(): Boolean = VRPermission.openAppSettings(activity ?: context)
 
-    fun openSettings(permission: Permission = permissions.first()): Boolean = VRPermission.openSettings(activity ?: context, permission)
+    public fun openSettings(permission: Permission = permissions.first()): Boolean = VRPermission.openSettings(activity ?: context, permission)
 
-    fun refresh() {
+    public fun refresh() {
         statuses = evaluate()
     }
 
@@ -164,7 +164,7 @@ class PermissionFlowState internal constructor(
 }
 
 @Composable
-fun rememberPermissionFlowState(
+public fun rememberPermissionFlowState(
     permissions: List<Permission>,
     options: PermissionOptions = PermissionOptions.DEFAULT,
     onResult: (PermissionResult) -> Unit = {},
@@ -202,21 +202,21 @@ fun rememberPermissionFlowState(
 }
 
 @Composable
-fun rememberPermissionState(
+public fun rememberPermissionState(
     permission: Permission,
     options: PermissionOptions = PermissionOptions.DEFAULT,
     onResult: (PermissionResult) -> Unit = {},
 ): PermissionFlowState = rememberPermissionFlowState(listOf(permission), options, onResult)
 
 @Composable
-fun rememberMultiplePermissionsState(
+public fun rememberMultiplePermissionsState(
     permissions: List<Permission>,
     options: PermissionOptions = PermissionOptions.DEFAULT,
     onResult: (PermissionResult) -> Unit = {},
 ): PermissionFlowState = rememberPermissionFlowState(permissions, options, onResult)
 
 @Composable
-fun rememberPermissionStatus(permission: Permission): PermissionStatus {
+public fun rememberPermissionStatus(permission: Permission): PermissionStatus {
     val context = LocalContext.current
     var status by remember(permission.id) { mutableStateOf(VRPermission.getPermissionStatus(context, permission)) }
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { status = VRPermission.getPermissionStatus(context, permission) }

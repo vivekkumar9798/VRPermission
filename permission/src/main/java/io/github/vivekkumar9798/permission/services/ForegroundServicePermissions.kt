@@ -7,15 +7,15 @@ import android.os.Build
 import io.github.vivekkumar9798.permission.VRPermission
 import io.github.vivekkumar9798.permission.model.Permission
 
-data class ForegroundServiceRequirement(
+public data class ForegroundServiceRequirement(
     val type: Int,
     val manifestPermissions: List<String>,
     val runtimeAnyOf: List<Permission>,
 )
 
-object ForegroundServicePermissions {
+public object ForegroundServicePermissions {
     @JvmStatic
-    fun requirementFor(type: Int): ForegroundServiceRequirement {
+    public fun requirementFor(type: Int): ForegroundServiceRequirement {
         val (typePermission, anyOf) = when (type) {
             ServiceInfo.FOREGROUND_SERVICE_TYPE_CAMERA ->
                 Manifest.permission.FOREGROUND_SERVICE_CAMERA to listOf(Permission.CAMERA)
@@ -48,7 +48,7 @@ object ForegroundServicePermissions {
     }
 
     @JvmStatic
-    fun missingRuntimePermissions(context: Context, type: Int): List<Permission> {
+    public fun missingRuntimePermissions(context: Context, type: Int): List<Permission> {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.UPSIDE_DOWN_CAKE) return emptyList()
         val anyOf = requirementFor(type).runtimeAnyOf
         if (anyOf.isEmpty()) return emptyList()
@@ -57,7 +57,7 @@ object ForegroundServicePermissions {
     }
 
     @JvmStatic
-    fun missingManifestDeclarations(context: Context, type: Int): List<String> {
+    public fun missingManifestDeclarations(context: Context, type: Int): List<String> {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.P) return emptyList()
         val required = requirementFor(type).manifestPermissions.filter {
             it == Manifest.permission.FOREGROUND_SERVICE || Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE
@@ -67,6 +67,6 @@ object ForegroundServicePermissions {
     }
 
     @JvmStatic
-    fun canStart(context: Context, type: Int): Boolean =
+    public fun canStart(context: Context, type: Int): Boolean =
         missingRuntimePermissions(context, type).isEmpty() && missingManifestDeclarations(context, type).isEmpty()
 }

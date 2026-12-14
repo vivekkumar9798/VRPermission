@@ -3,33 +3,33 @@ package io.github.vivekkumar9798.permission.ui
 import io.github.vivekkumar9798.permission.model.Permission
 import io.github.vivekkumar9798.permission.model.PermissionTexts
 
-sealed class PermissionPrompt {
-    abstract val permissions: List<Permission>
+public sealed class PermissionPrompt {
+    public abstract val permissions: List<Permission>
 
-    abstract val texts: PermissionTexts
+    public abstract val texts: PermissionTexts
 
-    data class Rationale(override val permissions: List<Permission>, override val texts: PermissionTexts) : PermissionPrompt()
+    public data class Rationale(override val permissions: List<Permission>, override val texts: PermissionTexts) : PermissionPrompt()
 
-    data class Denied(
+    public data class Denied(
         override val permissions: List<Permission>,
         override val texts: PermissionTexts,
         val canRetry: Boolean,
         val showSettingsButton: Boolean,
     ) : PermissionPrompt()
 
-    data class PermanentlyDenied(
+    public data class PermanentlyDenied(
         override val permissions: List<Permission>,
         override val texts: PermissionTexts,
         val showSettingsButton: Boolean,
     ) : PermissionPrompt()
 
-    data class SettingsRequired(override val permissions: List<Permission>, override val texts: PermissionTexts) : PermissionPrompt()
+    public data class SettingsRequired(override val permissions: List<Permission>, override val texts: PermissionTexts) : PermissionPrompt()
 }
 
-interface PromptCallback {
-    fun proceed()
+public interface PromptCallback {
+    public fun proceed()
 
-    fun openSettings()
+    public fun openSettings()
 
-    fun cancel()
+    public fun cancel()
 }

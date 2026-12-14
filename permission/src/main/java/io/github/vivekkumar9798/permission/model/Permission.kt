@@ -1,6 +1,7 @@
 package io.github.vivekkumar9798.permission.model
 
 import android.Manifest
+import android.content.Context
 import io.github.vivekkumar9798.permission.model.ApiLevel.Companion.API_37
 import io.github.vivekkumar9798.permission.model.ApiLevel.Companion.BAKLAVA
 import io.github.vivekkumar9798.permission.model.ApiLevel.Companion.O
@@ -10,48 +11,56 @@ import io.github.vivekkumar9798.permission.model.ApiLevel.Companion.S
 import io.github.vivekkumar9798.permission.model.ApiLevel.Companion.TIRAMISU
 import io.github.vivekkumar9798.permission.model.ApiLevel.Companion.UPSIDE_DOWN_CAKE
 import io.github.vivekkumar9798.permission.strings.PermissionIds
+import io.github.vivekkumar9798.permission.strings.PermissionLabels
 import io.github.vivekkumar9798.permission.strings.VRPermissionStrings
 
-sealed class Permission(
+public sealed class Permission(
 
-    val id: String,
+    public val id: String,
 
-    val label: String,
+    public val label: String,
 
-    val playPolicy: PlayPolicy,
+    public val playPolicy: PlayPolicy,
 ) {
-    class Runtime internal constructor(
+    public class Runtime internal constructor(
         id: String,
         label: String,
         playPolicy: PlayPolicy = PlayPolicy.NONE,
 
-        val isBackground: Boolean = false,
+        public val isBackground: Boolean = false,
 
         internal val prerequisiteId: String? = null,
         private val resolver: (ApiLevel) -> Resolution,
     ) : Permission(id, label, playPolicy) {
-        val prerequisite: Runtime? get() = prerequisiteId?.let { fromId(it) as? Runtime }
+        public val prerequisite: Runtime? get() = prerequisiteId?.let { fromId(it) as? Runtime }
 
-        fun resolve(apiLevel: ApiLevel): Resolution = resolver(apiLevel)
+        public fun resolve(apiLevel: ApiLevel): Resolution = resolver(apiLevel)
     }
 
-    class Special internal constructor(
+    public class Special internal constructor(
         id: String,
         label: String,
         playPolicy: PlayPolicy,
 
-        val kind: SpecialKind,
+        public val kind: SpecialKind,
 
-        val component: String? = null,
+        public val component: String? = null,
     ) : Permission(id, label, playPolicy) {
-        val requiredDeclarations: List<String> get() = kind.declarations
+        public val requiredDeclarations: List<String> get() = kind.declarations
     }
+
+    /**
+     * The label in the user's language, from the library's string resources.
+     * Apps can override any `vrp_label_*` string, or add their own translations.
+     * Custom permissions have no resource, so this returns [label].
+     */
+    public fun label(context: Context): String = PermissionLabels.resFor(this)?.let(context::getString) ?: label
 
     override fun equals(other: Any?): Boolean = other is Permission && other.id == id
     override fun hashCode(): Int = id.hashCode()
     override fun toString(): String = id
 
-    data class Resolution(
+    public data class Resolution(
         val required: List<String>,
         val partial: List<String> = emptyList(),
         val optional: List<String> = emptyList(),
@@ -61,20 +70,20 @@ sealed class Permission(
     ) {
         val all: List<String> get() = (required + partial + optional).distinct()
 
-        companion object {
-            val NOT_NEEDED = Resolution(emptyList())
+        public companion object {
+            public val NOT_NEEDED: Resolution = Resolution(emptyList())
 
-            val UNSUPPORTED = Resolution(emptyList(), unsupported = true)
+            public val UNSUPPORTED: Resolution = Resolution(emptyList(), unsupported = true)
 
-            fun of(vararg permissions: String) = Resolution(permissions.toList())
+            public fun of(vararg permissions: String): Resolution = Resolution(permissions.toList())
         }
     }
 
-    enum class LegacyCheck {
+    public enum class LegacyCheck {
         NOTIFICATIONS_ENABLED,
     }
 
-    companion object {
+    public companion object {
         private val registry = java.util.Collections.synchronizedMap(LinkedHashMap<String, Permission>())
 
         private fun <T : Permission> register(permission: T): T {
@@ -97,11 +106,11 @@ sealed class Permission(
         private fun special(kind: SpecialKind, policy: PlayPolicy = kind.defaultPolicy) =
             register(Special(PermissionIds.SPECIAL_PREFIX + kind.name.lowercase(), kind.label, policy, kind))
 
-        val CAMERA = simple(PermissionIds.CAMERA, VRPermissionStrings.Labels.CAMERA, Manifest.permission.CAMERA)
+        public val CAMERA: Runtime = simple(PermissionIds.CAMERA, VRPermissionStrings.Labels.CAMERA, Manifest.permission.CAMERA)
 
-        val MICROPHONE = simple(PermissionIds.MICROPHONE, VRPermissionStrings.Labels.MICROPHONE, Manifest.permission.RECORD_AUDIO)
+        public val MICROPHONE: Runtime = simple(PermissionIds.MICROPHONE, VRPermissionStrings.Labels.MICROPHONE, Manifest.permission.RECORD_AUDIO)
 
-        val LOCATION_FINE = runtime(PermissionIds.LOCATION_FINE, VRPermissionStrings.Labels.LOCATION_FINE) {
+        public val LOCATION_FINE: Runtime = runtime(PermissionIds.LOCATION_FINE, VRPermissionStrings.Labels.LOCATION_FINE) {
             Resolution(
                 required = listOf(Manifest.permission.ACCESS_FINE_LOCATION),
                 partial = listOf(Manifest.permission.ACCESS_COARSE_LOCATION),
@@ -109,67 +118,67 @@ sealed class Permission(
             )
         }
 
-        val LOCATION_COARSE = simple(PermissionIds.LOCATION_COARSE, VRPermissionStrings.Labels.LOCATION_COARSE, Manifest.permission.ACCESS_COARSE_LOCATION)
+        public val LOCATION_COARSE: Runtime = simple(PermissionIds.LOCATION_COARSE, VRPermissionStrings.Labels.LOCATION_COARSE, Manifest.permission.ACCESS_COARSE_LOCATION)
 
-        val LOCATION_BACKGROUND = runtime(
+        public val LOCATION_BACKGROUND: Runtime = runtime(
             PermissionIds.LOCATION_BACKGROUND, VRPermissionStrings.Labels.LOCATION_BACKGROUND, PlayPolicy.BACKGROUND_LOCATION,
             background = true, prerequisite = PermissionIds.LOCATION_COARSE,
         ) { if (it.atLeast(Q)) Resolution.of(Manifest.permission.ACCESS_BACKGROUND_LOCATION) else Resolution.NOT_NEEDED }
 
-        val MEDIA_LOCATION = simple(PermissionIds.MEDIA_LOCATION, VRPermissionStrings.Labels.MEDIA_LOCATION, Manifest.permission.ACCESS_MEDIA_LOCATION, minSdk = Q)
+        public val MEDIA_LOCATION: Runtime = simple(PermissionIds.MEDIA_LOCATION, VRPermissionStrings.Labels.MEDIA_LOCATION, Manifest.permission.ACCESS_MEDIA_LOCATION, minSdk = Q)
 
-        val CONTACTS_READ = simple(PermissionIds.CONTACTS_READ, VRPermissionStrings.Labels.CONTACTS_READ, Manifest.permission.READ_CONTACTS)
+        public val CONTACTS_READ: Runtime = simple(PermissionIds.CONTACTS_READ, VRPermissionStrings.Labels.CONTACTS_READ, Manifest.permission.READ_CONTACTS)
 
-        val CONTACTS_WRITE = simple(PermissionIds.CONTACTS_WRITE, VRPermissionStrings.Labels.CONTACTS_WRITE, Manifest.permission.WRITE_CONTACTS)
+        public val CONTACTS_WRITE: Runtime = simple(PermissionIds.CONTACTS_WRITE, VRPermissionStrings.Labels.CONTACTS_WRITE, Manifest.permission.WRITE_CONTACTS)
 
-        val GET_ACCOUNTS = simple(PermissionIds.GET_ACCOUNTS, VRPermissionStrings.Labels.GET_ACCOUNTS, Manifest.permission.GET_ACCOUNTS)
+        public val GET_ACCOUNTS: Runtime = simple(PermissionIds.GET_ACCOUNTS, VRPermissionStrings.Labels.GET_ACCOUNTS, Manifest.permission.GET_ACCOUNTS)
 
-        val CALENDAR_READ = simple(PermissionIds.CALENDAR_READ, VRPermissionStrings.Labels.CALENDAR_READ, Manifest.permission.READ_CALENDAR)
+        public val CALENDAR_READ: Runtime = simple(PermissionIds.CALENDAR_READ, VRPermissionStrings.Labels.CALENDAR_READ, Manifest.permission.READ_CALENDAR)
 
-        val CALENDAR_WRITE = simple(PermissionIds.CALENDAR_WRITE, VRPermissionStrings.Labels.CALENDAR_WRITE, Manifest.permission.WRITE_CALENDAR)
+        public val CALENDAR_WRITE: Runtime = simple(PermissionIds.CALENDAR_WRITE, VRPermissionStrings.Labels.CALENDAR_WRITE, Manifest.permission.WRITE_CALENDAR)
 
-        val PHONE_STATE = simple(PermissionIds.PHONE_STATE, VRPermissionStrings.Labels.PHONE_STATE, Manifest.permission.READ_PHONE_STATE)
+        public val PHONE_STATE: Runtime = simple(PermissionIds.PHONE_STATE, VRPermissionStrings.Labels.PHONE_STATE, Manifest.permission.READ_PHONE_STATE)
 
-        val PHONE_NUMBERS = runtime(PermissionIds.PHONE_NUMBERS, VRPermissionStrings.Labels.PHONE_NUMBERS) {
+        public val PHONE_NUMBERS: Runtime = runtime(PermissionIds.PHONE_NUMBERS, VRPermissionStrings.Labels.PHONE_NUMBERS) {
             Resolution.of(if (it.atLeast(O)) Manifest.permission.READ_PHONE_NUMBERS else Manifest.permission.READ_PHONE_STATE)
         }
 
-        val CALL_PHONE = simple(PermissionIds.CALL_PHONE, VRPermissionStrings.Labels.CALL_PHONE, Manifest.permission.CALL_PHONE)
+        public val CALL_PHONE: Runtime = simple(PermissionIds.CALL_PHONE, VRPermissionStrings.Labels.CALL_PHONE, Manifest.permission.CALL_PHONE)
 
-        val ANSWER_PHONE_CALLS = runtime(PermissionIds.ANSWER_PHONE_CALLS, VRPermissionStrings.Labels.ANSWER_PHONE_CALLS) {
+        public val ANSWER_PHONE_CALLS: Runtime = runtime(PermissionIds.ANSWER_PHONE_CALLS, VRPermissionStrings.Labels.ANSWER_PHONE_CALLS) {
             if (it.atLeast(O)) Resolution.of(Manifest.permission.ANSWER_PHONE_CALLS) else Resolution.UNSUPPORTED
         }
 
-        val CALL_LOG_READ = simple(PermissionIds.CALL_LOG_READ, VRPermissionStrings.Labels.CALL_LOG_READ, Manifest.permission.READ_CALL_LOG, PlayPolicy.SMS_CALL_LOG)
+        public val CALL_LOG_READ: Runtime = simple(PermissionIds.CALL_LOG_READ, VRPermissionStrings.Labels.CALL_LOG_READ, Manifest.permission.READ_CALL_LOG, PlayPolicy.SMS_CALL_LOG)
 
-        val CALL_LOG_WRITE = simple(PermissionIds.CALL_LOG_WRITE, VRPermissionStrings.Labels.CALL_LOG_WRITE, Manifest.permission.WRITE_CALL_LOG, PlayPolicy.SMS_CALL_LOG)
+        public val CALL_LOG_WRITE: Runtime = simple(PermissionIds.CALL_LOG_WRITE, VRPermissionStrings.Labels.CALL_LOG_WRITE, Manifest.permission.WRITE_CALL_LOG, PlayPolicy.SMS_CALL_LOG)
 
-        val SMS_SEND = simple(PermissionIds.SMS_SEND, VRPermissionStrings.Labels.SMS_SEND, Manifest.permission.SEND_SMS, PlayPolicy.SMS_CALL_LOG)
+        public val SMS_SEND: Runtime = simple(PermissionIds.SMS_SEND, VRPermissionStrings.Labels.SMS_SEND, Manifest.permission.SEND_SMS, PlayPolicy.SMS_CALL_LOG)
 
-        val SMS_READ = simple(PermissionIds.SMS_READ, VRPermissionStrings.Labels.SMS_READ, Manifest.permission.READ_SMS, PlayPolicy.SMS_CALL_LOG)
+        public val SMS_READ: Runtime = simple(PermissionIds.SMS_READ, VRPermissionStrings.Labels.SMS_READ, Manifest.permission.READ_SMS, PlayPolicy.SMS_CALL_LOG)
 
-        val SMS_RECEIVE = simple(PermissionIds.SMS_RECEIVE, VRPermissionStrings.Labels.SMS_RECEIVE, Manifest.permission.RECEIVE_SMS, PlayPolicy.SMS_CALL_LOG)
+        public val SMS_RECEIVE: Runtime = simple(PermissionIds.SMS_RECEIVE, VRPermissionStrings.Labels.SMS_RECEIVE, Manifest.permission.RECEIVE_SMS, PlayPolicy.SMS_CALL_LOG)
 
-        val MMS_RECEIVE = simple(PermissionIds.MMS_RECEIVE, VRPermissionStrings.Labels.MMS_RECEIVE, Manifest.permission.RECEIVE_MMS, PlayPolicy.SMS_CALL_LOG)
+        public val MMS_RECEIVE: Runtime = simple(PermissionIds.MMS_RECEIVE, VRPermissionStrings.Labels.MMS_RECEIVE, Manifest.permission.RECEIVE_MMS, PlayPolicy.SMS_CALL_LOG)
 
-        val READ_MEDIA_IMAGES = runtime(PermissionIds.READ_MEDIA_IMAGES, VRPermissionStrings.Labels.READ_MEDIA_IMAGES, PlayPolicy.PHOTO_VIDEO) {
+        public val READ_MEDIA_IMAGES: Runtime = runtime(PermissionIds.READ_MEDIA_IMAGES, VRPermissionStrings.Labels.READ_MEDIA_IMAGES, PlayPolicy.PHOTO_VIDEO) {
             media(it, Manifest.permission.READ_MEDIA_IMAGES)
         }
 
-        val READ_MEDIA_VIDEO = runtime(PermissionIds.READ_MEDIA_VIDEO, VRPermissionStrings.Labels.READ_MEDIA_VIDEO, PlayPolicy.PHOTO_VIDEO) {
+        public val READ_MEDIA_VIDEO: Runtime = runtime(PermissionIds.READ_MEDIA_VIDEO, VRPermissionStrings.Labels.READ_MEDIA_VIDEO, PlayPolicy.PHOTO_VIDEO) {
             media(it, Manifest.permission.READ_MEDIA_VIDEO)
         }
 
-        val READ_MEDIA_VISUAL = runtime(PermissionIds.READ_MEDIA_VISUAL, VRPermissionStrings.Labels.READ_MEDIA_VISUAL, PlayPolicy.PHOTO_VIDEO) {
+        public val READ_MEDIA_VISUAL: Runtime = runtime(PermissionIds.READ_MEDIA_VISUAL, VRPermissionStrings.Labels.READ_MEDIA_VISUAL, PlayPolicy.PHOTO_VIDEO) {
             media(it, Manifest.permission.READ_MEDIA_IMAGES, Manifest.permission.READ_MEDIA_VIDEO)
         }
 
-        val READ_MEDIA_AUDIO = runtime(PermissionIds.READ_MEDIA_AUDIO, VRPermissionStrings.Labels.READ_MEDIA_AUDIO) {
+        public val READ_MEDIA_AUDIO: Runtime = runtime(PermissionIds.READ_MEDIA_AUDIO, VRPermissionStrings.Labels.READ_MEDIA_AUDIO) {
             if (it.atLeast(TIRAMISU)) Resolution.of(Manifest.permission.READ_MEDIA_AUDIO)
             else Resolution.of(Manifest.permission.READ_EXTERNAL_STORAGE)
         }
 
-        val STORAGE_READ = runtime(PermissionIds.STORAGE_READ, VRPermissionStrings.Labels.STORAGE_READ) {
+        public val STORAGE_READ: Runtime = runtime(PermissionIds.STORAGE_READ, VRPermissionStrings.Labels.STORAGE_READ) {
             if (it.atLeast(TIRAMISU)) {
                 media(it, Manifest.permission.READ_MEDIA_IMAGES, Manifest.permission.READ_MEDIA_VIDEO)
                     .let { r -> r.copy(required = r.required + Manifest.permission.READ_MEDIA_AUDIO) }
@@ -178,46 +187,46 @@ sealed class Permission(
             }
         }
 
-        val STORAGE_WRITE = runtime(PermissionIds.STORAGE_WRITE, VRPermissionStrings.Labels.STORAGE_WRITE) {
+        public val STORAGE_WRITE: Runtime = runtime(PermissionIds.STORAGE_WRITE, VRPermissionStrings.Labels.STORAGE_WRITE) {
             if (it.effective <= P) Resolution.of(Manifest.permission.WRITE_EXTERNAL_STORAGE) else Resolution.NOT_NEEDED
         }
 
-        val NOTIFICATIONS = runtime(PermissionIds.NOTIFICATIONS, VRPermissionStrings.Labels.NOTIFICATIONS) {
+        public val NOTIFICATIONS: Runtime = runtime(PermissionIds.NOTIFICATIONS, VRPermissionStrings.Labels.NOTIFICATIONS) {
             if (it.atLeast(TIRAMISU)) Resolution.of(Manifest.permission.POST_NOTIFICATIONS)
             else Resolution(emptyList(), legacyCheck = LegacyCheck.NOTIFICATIONS_ENABLED)
         }
 
-        val BLUETOOTH_SCAN = runtime(PermissionIds.BLUETOOTH_SCAN, VRPermissionStrings.Labels.BLUETOOTH_SCAN) {
+        public val BLUETOOTH_SCAN: Runtime = runtime(PermissionIds.BLUETOOTH_SCAN, VRPermissionStrings.Labels.BLUETOOTH_SCAN) {
             Resolution.of(if (it.atLeast(S)) Manifest.permission.BLUETOOTH_SCAN else Manifest.permission.ACCESS_FINE_LOCATION)
         }
 
-        val BLUETOOTH_CONNECT = simple(PermissionIds.BLUETOOTH_CONNECT, VRPermissionStrings.Labels.BLUETOOTH_CONNECT, Manifest.permission.BLUETOOTH_CONNECT, minSdk = S)
+        public val BLUETOOTH_CONNECT: Runtime = simple(PermissionIds.BLUETOOTH_CONNECT, VRPermissionStrings.Labels.BLUETOOTH_CONNECT, Manifest.permission.BLUETOOTH_CONNECT, minSdk = S)
 
-        val BLUETOOTH_ADVERTISE = simple(PermissionIds.BLUETOOTH_ADVERTISE, VRPermissionStrings.Labels.BLUETOOTH_ADVERTISE, Manifest.permission.BLUETOOTH_ADVERTISE, minSdk = S)
+        public val BLUETOOTH_ADVERTISE: Runtime = simple(PermissionIds.BLUETOOTH_ADVERTISE, VRPermissionStrings.Labels.BLUETOOTH_ADVERTISE, Manifest.permission.BLUETOOTH_ADVERTISE, minSdk = S)
 
-        val NEARBY_WIFI_DEVICES = runtime(PermissionIds.NEARBY_WIFI_DEVICES, VRPermissionStrings.Labels.NEARBY_WIFI_DEVICES) {
+        public val NEARBY_WIFI_DEVICES: Runtime = runtime(PermissionIds.NEARBY_WIFI_DEVICES, VRPermissionStrings.Labels.NEARBY_WIFI_DEVICES) {
             Resolution.of(if (it.atLeast(TIRAMISU)) Manifest.permission.NEARBY_WIFI_DEVICES else Manifest.permission.ACCESS_FINE_LOCATION)
         }
 
-        val UWB_RANGING = runtime(PermissionIds.UWB_RANGING, VRPermissionStrings.Labels.UWB_RANGING) {
+        public val UWB_RANGING: Runtime = runtime(PermissionIds.UWB_RANGING, VRPermissionStrings.Labels.UWB_RANGING) {
             if (it.atLeast(S)) Resolution.of(Manifest.permission.UWB_RANGING) else Resolution.UNSUPPORTED
         }
 
-        val RANGING = runtime(PermissionIds.RANGING, VRPermissionStrings.Labels.RANGING) {
+        public val RANGING: Runtime = runtime(PermissionIds.RANGING, VRPermissionStrings.Labels.RANGING) {
             if (it.atLeast(BAKLAVA)) Resolution.of(Manifest.permission.RANGING) else Resolution.UNSUPPORTED
         }
 
-        val LOCAL_NETWORK = runtime(PermissionIds.LOCAL_NETWORK, VRPermissionStrings.Labels.LOCAL_NETWORK, PlayPolicy.LOCAL_NETWORK) {
+        public val LOCAL_NETWORK: Runtime = runtime(PermissionIds.LOCAL_NETWORK, VRPermissionStrings.Labels.LOCAL_NETWORK, PlayPolicy.LOCAL_NETWORK) {
             if (it.atLeast(API_37)) Resolution.of(Manifest.permission.ACCESS_LOCAL_NETWORK) else Resolution.NOT_NEEDED
         }
 
-        val ACTIVITY_RECOGNITION = simple(PermissionIds.ACTIVITY_RECOGNITION, VRPermissionStrings.Labels.ACTIVITY_RECOGNITION, Manifest.permission.ACTIVITY_RECOGNITION, minSdk = Q)
+        public val ACTIVITY_RECOGNITION: Runtime = simple(PermissionIds.ACTIVITY_RECOGNITION, VRPermissionStrings.Labels.ACTIVITY_RECOGNITION, Manifest.permission.ACTIVITY_RECOGNITION, minSdk = Q)
 
-        val BODY_SENSORS = runtime(PermissionIds.BODY_SENSORS, VRPermissionStrings.Labels.BODY_SENSORS) {
+        public val BODY_SENSORS: Runtime = runtime(PermissionIds.BODY_SENSORS, VRPermissionStrings.Labels.BODY_SENSORS) {
             if (it.atLeast(BAKLAVA)) Resolution.of(HEALTH_READ_HEART_RATE) else Resolution.of(Manifest.permission.BODY_SENSORS)
         }
 
-        val BODY_SENSORS_BACKGROUND = runtime(
+        public val BODY_SENSORS_BACKGROUND: Runtime = runtime(
             PermissionIds.BODY_SENSORS_BACKGROUND, VRPermissionStrings.Labels.BODY_SENSORS_BACKGROUND, PlayPolicy.HEALTH,
             background = true, prerequisite = PermissionIds.BODY_SENSORS,
         ) {
@@ -228,29 +237,29 @@ sealed class Permission(
             }
         }
 
-        val OVERLAY = special(SpecialKind.OVERLAY)
+        public val OVERLAY: Special = special(SpecialKind.OVERLAY)
 
-        val WRITE_SETTINGS = special(SpecialKind.WRITE_SETTINGS)
+        public val WRITE_SETTINGS: Special = special(SpecialKind.WRITE_SETTINGS)
 
-        val EXACT_ALARM = special(SpecialKind.EXACT_ALARM)
+        public val EXACT_ALARM: Special = special(SpecialKind.EXACT_ALARM)
 
-        val IGNORE_BATTERY_OPTIMIZATIONS = special(SpecialKind.IGNORE_BATTERY_OPTIMIZATIONS)
+        public val IGNORE_BATTERY_OPTIMIZATIONS: Special = special(SpecialKind.IGNORE_BATTERY_OPTIMIZATIONS)
 
-        val FULL_SCREEN_INTENT = special(SpecialKind.FULL_SCREEN_INTENT)
+        public val FULL_SCREEN_INTENT: Special = special(SpecialKind.FULL_SCREEN_INTENT)
 
-        val MANAGE_ALL_FILES = special(SpecialKind.MANAGE_ALL_FILES)
+        public val MANAGE_ALL_FILES: Special = special(SpecialKind.MANAGE_ALL_FILES)
 
-        val INSTALL_PACKAGES = special(SpecialKind.INSTALL_PACKAGES)
+        public val INSTALL_PACKAGES: Special = special(SpecialKind.INSTALL_PACKAGES)
 
-        val USAGE_STATS = special(SpecialKind.USAGE_STATS)
+        public val USAGE_STATS: Special = special(SpecialKind.USAGE_STATS)
 
-        val NOTIFICATION_POLICY = special(SpecialKind.NOTIFICATION_POLICY)
-
-        @JvmStatic
-        fun accessibilityService(component: String? = null): Special = special(SpecialKind.ACCESSIBILITY_SERVICE, component)
+        public val NOTIFICATION_POLICY: Special = special(SpecialKind.NOTIFICATION_POLICY)
 
         @JvmStatic
-        fun notificationListener(component: String? = null): Special = special(SpecialKind.NOTIFICATION_LISTENER, component)
+        public fun accessibilityService(component: String? = null): Special = special(SpecialKind.ACCESSIBILITY_SERVICE, component)
+
+        @JvmStatic
+        public fun notificationListener(component: String? = null): Special = special(SpecialKind.NOTIFICATION_LISTENER, component)
 
         private fun special(kind: SpecialKind, component: String?): Special {
             if (component != null) require(isValidComponent(component)) { VRPermissionStrings.Messages.invalidComponent(component) }
@@ -258,18 +267,18 @@ sealed class Permission(
             return registry[id] as? Special ?: register(Special(id, kind.label, kind.defaultPolicy, kind, component))
         }
 
-        val GROUP_BLUETOOTH: List<Permission> = listOf(BLUETOOTH_SCAN, BLUETOOTH_CONNECT, BLUETOOTH_ADVERTISE)
+        public val GROUP_BLUETOOTH: List<Permission> = listOf(BLUETOOTH_SCAN, BLUETOOTH_CONNECT, BLUETOOTH_ADVERTISE)
 
-        val GROUP_NEARBY_DEVICES: List<Permission> = GROUP_BLUETOOTH + listOf(NEARBY_WIFI_DEVICES, UWB_RANGING)
+        public val GROUP_NEARBY_DEVICES: List<Permission> = GROUP_BLUETOOTH + listOf(NEARBY_WIFI_DEVICES, UWB_RANGING)
 
-        val GROUP_CAMERA_AND_MIC: List<Permission> = listOf(CAMERA, MICROPHONE)
+        public val GROUP_CAMERA_AND_MIC: List<Permission> = listOf(CAMERA, MICROPHONE)
 
-        val GROUP_CONTACTS: List<Permission> = listOf(CONTACTS_READ, CONTACTS_WRITE)
+        public val GROUP_CONTACTS: List<Permission> = listOf(CONTACTS_READ, CONTACTS_WRITE)
 
-        val GROUP_CALENDAR: List<Permission> = listOf(CALENDAR_READ, CALENDAR_WRITE)
+        public val GROUP_CALENDAR: List<Permission> = listOf(CALENDAR_READ, CALENDAR_WRITE)
 
         @JvmStatic
-        val all: List<Permission> get() = synchronized(registry) { registry.values.filter { it !is Special || it.component == null } }
+        public val all: List<Permission> get() = synchronized(registry) { registry.values.filter { it !is Special || it.component == null } }
 
         internal fun isValidComponent(component: String): Boolean {
             val parts = component.split('/')
@@ -277,7 +286,7 @@ sealed class Permission(
         }
 
         @JvmStatic
-        fun runtime(manifestPermission: String): Runtime {
+        public fun runtime(manifestPermission: String): Runtime {
             require(manifestPermission.isNotBlank()) { VRPermissionStrings.Messages.BLANK_MANIFEST_PERMISSION }
             when (val known = manifestAliases[manifestPermission]) {
                 is Runtime -> return known
@@ -291,10 +300,10 @@ sealed class Permission(
         }
 
         @JvmStatic
-        fun fromManifest(manifestPermission: String): Permission = manifestAliases[manifestPermission] ?: runtime(manifestPermission)
+        public fun fromManifest(manifestPermission: String): Permission = manifestAliases[manifestPermission] ?: runtime(manifestPermission)
 
         @JvmStatic
-        fun fromId(id: String): Permission? {
+        public fun fromId(id: String): Permission? {
             registry[id]?.let { return it }
             return when {
                 id.startsWith(PermissionIds.CUSTOM_PREFIX) -> {
@@ -363,9 +372,9 @@ sealed class Permission(
             )
         }
 
-        const val HEALTH_READ_HEART_RATE = "android.permission.health.READ_HEART_RATE"
+        public const val HEALTH_READ_HEART_RATE: String = "android.permission.health.READ_HEART_RATE"
 
-        const val HEALTH_READ_IN_BACKGROUND = "android.permission.health.READ_HEALTH_DATA_IN_BACKGROUND"
+        public const val HEALTH_READ_IN_BACKGROUND: String = "android.permission.health.READ_HEALTH_DATA_IN_BACKGROUND"
 
         private fun media(level: ApiLevel, vararg granular: String): Resolution = when {
             level.atLeast(UPSIDE_DOWN_CAKE) -> Resolution(
@@ -379,7 +388,7 @@ sealed class Permission(
     }
 }
 
-enum class SpecialKind(internal val label: String, internal val declarations: List<String>, internal val defaultPolicy: PlayPolicy) {
+public enum class SpecialKind(internal val label: String, internal val declarations: List<String>, internal val defaultPolicy: PlayPolicy) {
     OVERLAY(VRPermissionStrings.Labels.OVERLAY, listOf(Manifest.permission.SYSTEM_ALERT_WINDOW), PlayPolicy.NONE),
     WRITE_SETTINGS(VRPermissionStrings.Labels.WRITE_SETTINGS, listOf(Manifest.permission.WRITE_SETTINGS), PlayPolicy.NONE),
     EXACT_ALARM(VRPermissionStrings.Labels.EXACT_ALARM,
@@ -397,7 +406,7 @@ enum class SpecialKind(internal val label: String, internal val declarations: Li
     ACCESSIBILITY_SERVICE(VRPermissionStrings.Labels.ACCESSIBILITY_SERVICE, emptyList(), PlayPolicy.ACCESSIBILITY),
 }
 
-enum class LimitedReason {
+public enum class LimitedReason {
     SELECTED_MEDIA,
 
     APPROXIMATE_LOCATION,

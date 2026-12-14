@@ -7,7 +7,7 @@ import androidx.annotation.StyleRes
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import io.github.vivekkumar9798.permission.ui.material.R
 
-class MaterialDialogPermissionUi @JvmOverloads constructor(
+public class MaterialDialogPermissionUi @JvmOverloads constructor(
     @StyleRes private val themeRes: Int = R.style.VRPermission_Theme,
     @DrawableRes private val iconRes: Int = 0,
 ) : PermissionUi {

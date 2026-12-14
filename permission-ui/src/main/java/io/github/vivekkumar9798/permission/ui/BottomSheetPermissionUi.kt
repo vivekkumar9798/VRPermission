@@ -8,7 +8,7 @@ import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.google.android.material.bottomsheet.BottomSheetDialog
 import io.github.vivekkumar9798.permission.ui.material.R
 
-class BottomSheetPermissionUi @JvmOverloads constructor(
+public class BottomSheetPermissionUi @JvmOverloads constructor(
     @StyleRes private val themeRes: Int = R.style.VRPermission_Theme,
     @DrawableRes private val iconRes: Int = 0,
 ) : PermissionUi {

@@ -222,6 +222,21 @@ class MyUi : PermissionUi {
 
 `prompt` is one of `Rationale`, `Denied(canRetry, showSettingsButton)`, `PermanentlyDenied(showSettingsButton)` and `SettingsRequired`. Each carries the permissions involved and the resolved texts. Call each callback once; later calls are ignored.
 
+### Languages
+
+The default prompt text and every permission name are Android string resources, so prompts follow the device language. The library ships English, Hindi (`hi`), Spanish (`es`), French (`fr`), German (`de`) and Brazilian Portuguese (`pt-rBR`).
+
+Use `permission.label(context)` for a permission's name in the user's language. The `label` property is always English, and custom permissions made with `Permission.runtime(...)` use their manifest name.
+
+To change a text or add a language, define the same string name in your app, for example in `res/values-it/strings.xml`:
+
+```xml
+<string name="vrp_rationale_title">Autorizzazione necessaria</string>
+<string name="vrp_label_camera">Fotocamera</string>
+```
+
+The names are `vrp_label_<permission>` (for example `vrp_label_location_fine`), `vrp_label_special_<kind>` (for example `vrp_label_special_overlay`), and the prompt strings in [`strings.xml`](permission/src/main/res/values/strings.xml).
+
 ## Settings-based permissions
 
 These permissions have no runtime dialog. The user turns them on in a Settings screen. They use their own flow: an optional explanation, then the right Settings screen (with fallbacks for OEM builds), then a fresh status check when the user comes back.
@@ -329,11 +344,15 @@ You can start a request from adb with `adb shell am start -n com.tecorb.vrpermis
 ## Tests
 
 ```
-./gradlew :permission:testDebugUnitTest
+./gradlew :permission:testDebugUnitTest :permission-ui:testDebugUnitTest :permission-compose:testDebugUnitTest
 ./gradlew :permission:connectedDebugAndroidTest
+./gradlew apiCheck
 ```
 
-- The unit tests (JVM and Robolectric) cover the state machine, status evaluation, the per-version catalog, persistence and the Settings intents.
+- The core unit tests (JVM and Robolectric) cover the state machine, status evaluation, the per-version catalog, persistence, the Settings intents and the translations.
+- The `-ui` tests show the dialog, bottom sheet and full-screen prompts in an Activity and check their text, buttons, chips, callbacks and language.
+- The `-compose` tests cover `rememberPermissionState` and the other state holders: results, prompts, cancelling, custom prompts, language and a request that survives state restoration.
+- `apiCheck` compares each library's public API with its `api/*.api` file. If you change the public API on purpose, run `./gradlew apiDump` and commit the updated file.
 - The instrumented tests run the real host Fragment on a device. They cover:
   - permissions that need no dialog on the device's version;
   - undeclared permissions;

@@ -1,31 +1,31 @@
 package io.github.vivekkumar9798.permission.model
 
-data class ApiLevel(val device: Int, val target: Int) {
+public data class ApiLevel(val device: Int, val target: Int) {
     val effective: Int get() = minOf(device, target)
 
-    fun atLeast(level: Int): Boolean = effective >= level
+    public fun atLeast(level: Int): Boolean = effective >= level
 
-    companion object {
-        const val M = 23
+    public companion object {
+        public const val M: Int = 23
 
-        const val O = 26
+        public const val O: Int = 26
 
-        const val P = 28
+        public const val P: Int = 28
 
-        const val Q = 29
+        public const val Q: Int = 29
 
-        const val R = 30
+        public const val R: Int = 30
 
-        const val S = 31
+        public const val S: Int = 31
 
-        const val TIRAMISU = 33
+        public const val TIRAMISU: Int = 33
 
-        const val UPSIDE_DOWN_CAKE = 34
+        public const val UPSIDE_DOWN_CAKE: Int = 34
 
-        const val VANILLA_ICE_CREAM = 35
+        public const val VANILLA_ICE_CREAM: Int = 35
 
-        const val BAKLAVA = 36
+        public const val BAKLAVA: Int = 36
 
-        const val API_37 = 37
+        public const val API_37: Int = 37
     }
 }

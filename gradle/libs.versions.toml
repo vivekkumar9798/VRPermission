@@ -16,6 +16,7 @@ coroutines = "1.11.0"
 coroutinesTest = "1.10.2"
 composeBom = "2026.12.00"
 robolectric = "4.17"
+binaryCompatibilityValidator = "0.18.1"
 libKotlin = "2.1.20"
 libCoreKtx = "1.16.0"
 libAppcompat = "1.7.1"
@@ -70,3 +71,4 @@ androidx-espresso-core = { group = "androidx.test.espresso", name = "espresso-co
 android-application = { id = "com.android.application", version.ref = "agp" }
 android-library = { id = "com.android.library", version.ref = "agp" }
 kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
+binary-compatibility-validator = { id = "org.jetbrains.kotlinx.binary-compatibility-validator", version.ref = "binaryCompatibilityValidator" }

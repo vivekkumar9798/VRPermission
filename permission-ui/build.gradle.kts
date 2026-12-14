@@ -49,6 +49,7 @@ android {
 
 
 kotlin {
+    explicitApi()
     coreLibrariesVersion = libs.versions.libKotlin.get()
     compilerOptions {
         languageVersion.set(org.jetbrains.kotlin.gradle.dsl.KotlinVersion.KOTLIN_2_1)
@@ -65,6 +66,8 @@ dependencies {
     implementation(libs.lib.constraintlayout)
 
     testImplementation(libs.junit)
+    testImplementation(libs.robolectric)
+    testImplementation(libs.androidx.test.core)
 }
 
 publishing {
