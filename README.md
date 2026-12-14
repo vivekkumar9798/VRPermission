@@ -14,16 +14,16 @@ It started as a modern replacement for TedPermission, and it has no app-specific
 
 ## See it in action
 
-All clips are from the sample app in this repo, running on Android 16.
+All clips and screenshots are from the sample app in this repo, running on Android 16.
 
 | Sample app | Rationale, then denied | Blocked, then Settings |
 |:---:|:---:|:---:|
-| <img src="docs/gifs/main_screen.gif" width="240" /> | <img src="docs/gifs/runtime_flow.gif" width="240" /> | <img src="docs/gifs/permanent_denial.gif" width="240" /> |
+| <img src="docs/screenshots/main_screen.png" width="240" /> | <img src="docs/gifs/runtime_flow.gif" width="240" /> | <img src="docs/gifs/permanent_denial.gif" width="240" /> |
 | Pick a prompt style: alert, dialog, bottom sheet or full screen. | A bottom sheet explains why, the system dialog asks, and a denied prompt offers to try again. | A second denial is detected as permanent, and the prompt opens the app's Settings page. Statuses refresh when you come back. |
 
 | Jetpack Compose | Fragment with coroutines | Full-screen denied page | Settings-based permission |
 |:---:|:---:|:---:|:---:|
-| <img src="docs/gifs/compose_demo.gif" width="180" /> | <img src="docs/gifs/fragment_demo.gif" width="180" /> | <img src="docs/gifs/full_screen_denied.gif" width="180" /> | <img src="docs/gifs/special_permission.gif" width="180" /> |
+| <img src="docs/gifs/compose_demo.gif" width="180" /> | <img src="docs/screenshots/fragment_demo.png" width="180" /> | <img src="docs/gifs/full_screen_denied.gif" width="180" /> | <img src="docs/gifs/special_permission.gif" width="180" /> |
 | `rememberPermissionState` and `rememberMultiplePermissionsState`, with animated status. | `awaitPermission` from a Fragment, shown in a bottom sheet. | The full-screen UI from `permission-ui`. | Overlay access with your own Compose prompt. |
 
 ## Install
