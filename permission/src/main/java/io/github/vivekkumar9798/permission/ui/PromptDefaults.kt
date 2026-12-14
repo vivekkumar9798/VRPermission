@@ -7,22 +7,26 @@ object PromptDefaults {
     private fun CharSequence?.orDefault(): CharSequence? = this?.takeIf { it.isNotBlank() }
 
     @JvmStatic
+    @Deprecated("Labels are not translated. Use labels(context, prompt).", ReplaceWith("labels(context, prompt)"))
     fun labels(prompt: PermissionPrompt): String = prompt.permissions.joinToString(", ") { it.label }
+
+    @JvmStatic
+    fun labels(context: Context, prompt: PermissionPrompt): String = prompt.permissions.joinToString(", ") { it.label(context) }
 
     @JvmStatic
     fun title(context: Context, prompt: PermissionPrompt): CharSequence = prompt.texts.title.orDefault() ?: when (prompt) {
         is PermissionPrompt.Rationale -> context.getString(R.string.vrp_rationale_title)
         is PermissionPrompt.Denied -> context.getString(R.string.vrp_denied_title)
         is PermissionPrompt.PermanentlyDenied -> context.getString(R.string.vrp_permanent_title)
-        is PermissionPrompt.SettingsRequired -> context.getString(R.string.vrp_settings_required_title, labels(prompt))
+        is PermissionPrompt.SettingsRequired -> context.getString(R.string.vrp_settings_required_title, labels(context, prompt))
     }
 
     @JvmStatic
     fun message(context: Context, prompt: PermissionPrompt): CharSequence = prompt.texts.message.orDefault() ?: when (prompt) {
-        is PermissionPrompt.Rationale -> context.getString(R.string.vrp_rationale_message, labels(prompt))
-        is PermissionPrompt.Denied -> context.getString(R.string.vrp_denied_message, labels(prompt))
-        is PermissionPrompt.PermanentlyDenied -> context.getString(R.string.vrp_permanent_message, labels(prompt))
-        is PermissionPrompt.SettingsRequired -> context.getString(R.string.vrp_settings_required_message, labels(prompt))
+        is PermissionPrompt.Rationale -> context.getString(R.string.vrp_rationale_message, labels(context, prompt))
+        is PermissionPrompt.Denied -> context.getString(R.string.vrp_denied_message, labels(context, prompt))
+        is PermissionPrompt.PermanentlyDenied -> context.getString(R.string.vrp_permanent_message, labels(context, prompt))
+        is PermissionPrompt.SettingsRequired -> context.getString(R.string.vrp_settings_required_message, labels(context, prompt))
     }
 
     @JvmStatic

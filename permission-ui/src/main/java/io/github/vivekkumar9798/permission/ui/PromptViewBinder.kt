@@ -50,7 +50,7 @@ internal object PromptViewBinder {
         }
         prompt.permissions.forEach { permission ->
             group.addView(Chip(context).apply {
-                text = permission.label
+                text = permission.label(context)
                 setChipIconResource(PermissionIcons.iconFor(permission))
                 isChipIconVisible = true
                 isClickable = false

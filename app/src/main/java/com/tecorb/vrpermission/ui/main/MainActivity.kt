@@ -104,7 +104,7 @@ class MainActivity : AppCompatActivity() {
             OPEN_FRAGMENT -> startActivity(Intent(this, FragmentDemoActivity::class.java))
         }
         val permission = intent.getStringExtra(EXTRA_REQUEST)?.let(Permission::fromId) ?: return
-        permissions.requestPermission(permission, prompts(null)) { showResult(permission.label, it) }
+        permissions.requestPermission(permission, prompts(null)) { showResult(permission.label(this), it) }
     }
 
     private fun setupUiPicker() {
@@ -166,7 +166,7 @@ class MainActivity : AppCompatActivity() {
                 .setPermissionListener(object : PermissionListener {
                     override fun onPermissionGranted() = showText(R.drawable.ic_check, AppStrings.BUILDER_GRANTED)
                     override fun onPermissionDenied(deniedPermissions: List<Permission>) =
-                        showText(io.github.vivekkumar9798.permission.R.drawable.vrp_ic_shield, AppStrings.builderDenied(deniedPermissions.joinToString { it.label }))
+                        showText(io.github.vivekkumar9798.permission.R.drawable.vrp_ic_shield, AppStrings.builderDenied(deniedPermissions.joinToString { it.label(this@MainActivity) }))
                 })
                 .setRationaleMessage(AppStrings.BUILDER_RATIONALE)
                 .setDeniedMessage(AppStrings.BUILDER_DENIED_MESSAGE)
@@ -186,7 +186,7 @@ class MainActivity : AppCompatActivity() {
             showText(
                 R.drawable.ic_layers_alt,
                 if (ForegroundServicePermissions.canStart(this, type)) AppStrings.FGS_CAN_START
-                else AppStrings.fgsMissing(missing.joinToString { it.label }, ForegroundServicePermissions.missingManifestDeclarations(this, type).joinToString()),
+                else AppStrings.fgsMissing(missing.joinToString { it.label(this) }, ForegroundServicePermissions.missingManifestDeclarations(this, type).joinToString()),
             )
         }
         scenario(R.drawable.ic_settings, AppStrings.SC_APP_SETTINGS, AppStrings.SC_APP_SETTINGS_SUB) { permissions.openAppSettings() }
@@ -258,10 +258,10 @@ class MainActivity : AppCompatActivity() {
         val manifest = VRPermission.manifestPermissions(this, permission).joinToString { it.substringAfterLast('.') }
         val card = card(
             PermissionIcons.iconFor(permission),
-            permission.label,
+            permission.label(this),
             manifest.ifEmpty { AppStrings.NO_RUNTIME_PERMISSION },
         ) {
-            permissions.requestPermission(permission, prompts(null)) { showResult(permission.label, it) }
+            permissions.requestPermission(permission, prompts(null)) { showResult(permission.label(this), it) }
         }
         card.chevron.visibility = View.GONE
         if (permission.playPolicy != PlayPolicy.NONE) {
@@ -328,7 +328,7 @@ class MainActivity : AppCompatActivity() {
             result.permissions.size == 1 -> PermissionIcons.iconFor(result.permissions.first())
             else -> io.github.vivekkumar9798.permission.R.drawable.vrp_ic_shield
         }
-        showText(icon, AppStrings.resultText(title, result.statuses.entries.map { it.key.label to StatusStyle.label(it.value) }))
+        showText(icon, AppStrings.resultText(title, result.statuses.entries.map { it.key.label(this) to StatusStyle.label(it.value) }))
     }
 
     private fun showText(@DrawableRes icon: Int, text: String) {

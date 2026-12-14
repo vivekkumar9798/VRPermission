@@ -135,7 +135,7 @@ fun DefaultPermissionPrompt(prompt: PermissionPrompt, callback: PromptCallback) 
                                     AssistChip(
                                         onClick = {},
                                         enabled = false,
-                                        label = { Text(permission.label) },
+                                        label = { Text(permission.label(context)) },
                                         leadingIcon = {
                                             Icon(
                                                 painterResource(PermissionIcons.iconFor(permission)),

@@ -225,7 +225,7 @@ private fun DemoCard(
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                     verticalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
-                    state.statuses.forEach { (permission, status) -> StatusPill(permission.label, status) }
+                    state.statuses.forEach { (permission, status) -> StatusPill(permission.label(LocalContext.current), status) }
                 }
                 Row(Modifier.padding(top = 12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     Button(onClick = onAction, enabled = !state.allGranted) { Text(if (state.allGranted) AppStrings.ALL_SET else action) }

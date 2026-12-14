@@ -1,6 +1,7 @@
 package io.github.vivekkumar9798.permission.model
 
 import android.Manifest
+import android.content.Context
 import io.github.vivekkumar9798.permission.model.ApiLevel.Companion.API_37
 import io.github.vivekkumar9798.permission.model.ApiLevel.Companion.BAKLAVA
 import io.github.vivekkumar9798.permission.model.ApiLevel.Companion.O
@@ -10,6 +11,7 @@ import io.github.vivekkumar9798.permission.model.ApiLevel.Companion.S
 import io.github.vivekkumar9798.permission.model.ApiLevel.Companion.TIRAMISU
 import io.github.vivekkumar9798.permission.model.ApiLevel.Companion.UPSIDE_DOWN_CAKE
 import io.github.vivekkumar9798.permission.strings.PermissionIds
+import io.github.vivekkumar9798.permission.strings.PermissionLabels
 import io.github.vivekkumar9798.permission.strings.VRPermissionStrings
 
 sealed class Permission(
@@ -46,6 +48,13 @@ sealed class Permission(
     ) : Permission(id, label, playPolicy) {
         val requiredDeclarations: List<String> get() = kind.declarations
     }
+
+    /**
+     * The label in the user's language, from the library's string resources.
+     * Apps can override any `vrp_label_*` string, or add their own translations.
+     * Custom permissions have no resource, so this returns [label].
+     */
+    fun label(context: Context): String = PermissionLabels.resFor(this)?.let(context::getString) ?: label
 
     override fun equals(other: Any?): Boolean = other is Permission && other.id == id
     override fun hashCode(): Int = id.hashCode()
