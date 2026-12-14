@@ -62,6 +62,7 @@ dependencies {
     implementation(libs.lib.core.ktx)
     implementation(libs.lib.material)
     implementation(libs.lib.appcompat)
+    implementation(libs.lib.constraintlayout)
 
     testImplementation(libs.junit)
 }
@@ -71,7 +72,7 @@ publishing {
         register<MavenPublication>("release") {
             groupId = "com.github.vivekkumar9798"
             artifactId = "VRPermission-ui".let { if (System.getenv("GITHUB_PACKAGES") == "true") it.lowercase() else it }
-            version = System.getenv("VERSION") ?: "1.0.2"
+            version = System.getenv("VERSION") ?: "1.0.3"
             afterEvaluate {
                 from(components["release"])
             }

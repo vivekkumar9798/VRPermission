@@ -1,11 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/vrp_root"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:gravity="center_horizontal"
-    android:orientation="vertical"
     android:paddingStart="24dp"
     android:paddingTop="12dp"
     android:paddingEnd="24dp"
@@ -15,16 +13,22 @@
         android:id="@+id/vrp_handle"
         android:layout_width="32dp"
         android:layout_height="4dp"
-        android:layout_marginBottom="16dp"
         android:background="@drawable/vrp_handle"
-        android:visibility="gone" />
+        android:visibility="gone"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
 
     <FrameLayout
         android:id="@+id/vrp_icon_container"
         android:layout_width="80dp"
         android:layout_height="80dp"
-        android:layout_marginTop="12dp"
-        android:background="@drawable/vrp_icon_circle">
+        android:layout_marginTop="28dp"
+        android:background="@drawable/vrp_icon_circle"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/vrp_handle"
+        app:layout_goneMarginTop="12dp">
 
         <ImageView
             android:id="@+id/vrp_icon"
@@ -37,22 +41,28 @@
 
     <TextView
         android:id="@+id/vrp_title"
-        android:layout_width="match_parent"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginTop="20dp"
         android:gravity="center"
         android:textAppearance="?attr/textAppearanceHeadlineSmall"
-        android:textColor="?attr/colorOnSurface" />
+        android:textColor="?attr/colorOnSurface"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/vrp_icon_container" />
 
     <TextView
         android:id="@+id/vrp_message"
-        android:layout_width="match_parent"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginTop="8dp"
         android:gravity="center"
         android:lineSpacingMultiplier="1.15"
         android:textAppearance="?attr/textAppearanceBodyMedium"
-        android:textColor="?attr/colorOnSurfaceVariant" />
+        android:textColor="?attr/colorOnSurfaceVariant"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/vrp_title" />
 
     <com.google.android.material.chip.ChipGroup
         android:id="@+id/vrp_chips"
@@ -60,26 +70,39 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="16dp"
         app:chipSpacingHorizontal="8dp"
+        app:layout_constrainedWidth="true"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/vrp_message"
         app:singleLine="false" />
 
     <com.google.android.material.button.MaterialButton
         android:id="@+id/vrp_positive"
         style="@style/VRPermission.Button.Primary"
-        android:layout_width="match_parent"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginTop="24dp" />
+        android:layout_marginTop="24dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/vrp_chips" />
 
     <com.google.android.material.button.MaterialButton
         android:id="@+id/vrp_settings"
         style="@style/VRPermission.Button.Secondary"
-        android:layout_width="match_parent"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginTop="8dp" />
+        android:layout_marginTop="8dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/vrp_positive" />
 
     <com.google.android.material.button.MaterialButton
         android:id="@+id/vrp_negative"
         style="@style/VRPermission.Button.Text"
-        android:layout_width="match_parent"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginTop="4dp" />
-</LinearLayout>
+        android:layout_marginTop="4dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/vrp_settings" />
+</androidx.constraintlayout.widget.ConstraintLayout>

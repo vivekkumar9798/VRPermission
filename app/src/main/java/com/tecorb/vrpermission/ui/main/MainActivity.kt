@@ -8,8 +8,6 @@ import android.view.LayoutInflater
 import android.view.MotionEvent
 import android.view.View
 import android.view.animation.OvershootInterpolator
-import android.widget.ImageView
-import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.activity.enableEdgeToEdge
 import androidx.annotation.DrawableRes
@@ -24,12 +22,13 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.transition.AutoTransition
 import androidx.transition.TransitionManager
-import com.google.android.material.card.MaterialCardView
 import com.google.android.material.chip.Chip
-import com.google.android.material.progressindicator.LinearProgressIndicator
 import com.tecorb.vrpermission.R
+import com.tecorb.vrpermission.databinding.ActivityMainBinding
+import com.tecorb.vrpermission.databinding.ItemCardBinding
 import com.tecorb.vrpermission.strings.AppStrings
 import com.tecorb.vrpermission.ui.common.StatusStyle
+import com.tecorb.vrpermission.ui.common.appendBelow
 import com.tecorb.vrpermission.ui.compose.ComposeDemoActivity
 import com.tecorb.vrpermission.ui.fragment.FragmentDemoActivity
 import io.github.vivekkumar9798.permission.PermissionLogger
@@ -55,14 +54,8 @@ import kotlinx.coroutines.android.awaitFrame
 import kotlinx.coroutines.launch
 
 class MainActivity : AppCompatActivity() {
+    private lateinit var binding: ActivityMainBinding
     private lateinit var permissions: PermissionManager
-    private lateinit var content: LinearLayout
-    private lateinit var resultCard: MaterialCardView
-    private lateinit var resultText: TextView
-    private lateinit var resultIcon: ImageView
-    private lateinit var summaryTitle: TextView
-    private lateinit var summarySubtitle: TextView
-    private lateinit var summaryProgress: LinearProgressIndicator
     private val chips = LinkedHashMap<Permission, Chip>()
     private val emphasized = FastOutSlowInInterpolator()
     private var enterIndex = 0
@@ -84,17 +77,11 @@ class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
-        setContentView(R.layout.activity_main)
+        binding = ActivityMainBinding.inflate(layoutInflater)
+        setContentView(binding.root)
         VRPermission.logger = PermissionLogger.LOGCAT
 
-        content = findViewById(R.id.content)
-        resultCard = findViewById(R.id.resultCard)
-        resultText = findViewById(R.id.resultText)
-        resultIcon = findViewById(R.id.resultIcon)
-        summaryTitle = findViewById(R.id.summaryTitle)
-        summarySubtitle = findViewById(R.id.summarySubtitle)
-        summaryProgress = findViewById(R.id.summaryProgress)
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.scroll)) { v, insets ->
+        ViewCompat.setOnApplyWindowInsetsListener(binding.scroll) { v, insets ->
             v.updatePadding(bottom = insets.getInsets(WindowInsetsCompat.Type.systemBars()).bottom)
             insets
         }
@@ -121,7 +108,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun setupUiPicker() {
-        val group = findViewById<com.google.android.material.chip.ChipGroup>(R.id.uiStyle)
+        val group = binding.uiStyle
         group.setOnCheckedStateChangeListener { _, ids ->
             permissions.ui = when (ids.firstOrNull()) {
                 R.id.uiMaterial -> MaterialDialogPermissionUi()
@@ -135,7 +122,7 @@ class MainActivity : AppCompatActivity() {
 
     private fun buildScreen() {
         val level = VRPermission.apiLevel(this)
-        summarySubtitle.text = AppStrings.apiSummary(level.device, level.target)
+        binding.summarySubtitle.text = AppStrings.apiSummary(level.device, level.target)
 
         section(AppStrings.SECTION_SCENARIOS)
         scenario(io.github.vivekkumar9798.permission.R.drawable.vrp_ic_camera, AppStrings.SC_CAMERA, AppStrings.SC_CAMERA_SUB) {
@@ -251,15 +238,15 @@ class MainActivity : AppCompatActivity() {
 
     private fun updateSummary(statuses: Map<Permission, PermissionStatus>) {
         val usable = statuses.values.count { it.isUsable }
-        summaryTitle.text = AppStrings.readyCount(usable, statuses.size)
+        binding.summaryTitle.text = AppStrings.readyCount(usable, statuses.size)
         val target = if (statuses.isEmpty()) 0 else usable * 1000 / statuses.size
         if (animationsOn()) {
-            ObjectAnimator.ofInt(summaryProgress, "progress", summaryProgress.progress, target).apply {
+            ObjectAnimator.ofInt(binding.summaryProgress, "progress", binding.summaryProgress.progress, target).apply {
                 duration = 700
                 interpolator = emphasized
             }.start()
         } else {
-            summaryProgress.progress = target
+            binding.summaryProgress.progress = target
         }
     }
 
@@ -276,29 +263,29 @@ class MainActivity : AppCompatActivity() {
         ) {
             permissions.requestPermission(permission, prompts(null)) { showResult(permission.label, it) }
         }
-        card.findViewById<ImageView>(R.id.chevron).visibility = View.GONE
+        card.chevron.visibility = View.GONE
         if (permission.playPolicy != PlayPolicy.NONE) {
-            card.findViewById<TextView>(R.id.policy).apply {
+            card.policy.apply {
                 visibility = View.VISIBLE
                 text = AppStrings.playPolicy(permission.playPolicy.name.lowercase().replace('_', ' '))
             }
         }
-        chips[permission] = card.findViewById(R.id.status)
+        chips[permission] = card.status
     }
 
     private fun scenario(@DrawableRes icon: Int, title: String, subtitle: String, onClick: () -> Unit) {
         card(icon, title, subtitle, onClick)
     }
 
-    private fun card(@DrawableRes icon: Int, title: String, subtitle: String, onClick: () -> Unit): View {
-        val card = LayoutInflater.from(this).inflate(R.layout.item_card, content, false) as MaterialCardView
-        card.findViewById<ImageView>(R.id.icon).setImageResource(icon)
-        card.findViewById<TextView>(R.id.title).text = title
-        card.findViewById<TextView>(R.id.subtitle).text = subtitle
-        card.setOnClickListener { onClick() }
-        pressFeedback(card)
-        content.addView(card)
-        animateEnter(card)
+    private fun card(@DrawableRes icon: Int, title: String, subtitle: String, onClick: () -> Unit): ItemCardBinding {
+        val card = ItemCardBinding.inflate(LayoutInflater.from(this), binding.content, false)
+        card.icon.setImageResource(icon)
+        card.title.text = title
+        card.subtitle.text = subtitle
+        card.root.setOnClickListener { onClick() }
+        pressFeedback(card.root)
+        binding.content.appendBelow(card.root)
+        animateEnter(card.root)
         return card
     }
 
@@ -309,7 +296,7 @@ class MainActivity : AppCompatActivity() {
             setTextColor(ContextCompat.getColor(context, android.R.color.darker_gray))
             setPadding(8, 40, 8, 4)
         }
-        content.addView(view)
+        binding.content.appendBelow(view)
         animateEnter(view)
     }
 
@@ -345,17 +332,17 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun showText(@DrawableRes icon: Int, text: String) {
-        TransitionManager.beginDelayedTransition(content, AutoTransition().setDuration(260).setInterpolator(emphasized))
-        resultIcon.setImageResource(icon)
-        resultText.text = text
-        resultCard.visibility = View.VISIBLE
+        TransitionManager.beginDelayedTransition(binding.content, AutoTransition().setDuration(260).setInterpolator(emphasized))
+        binding.resultIcon.setImageResource(icon)
+        binding.resultText.text = text
+        binding.resultCard.visibility = View.VISIBLE
         if (animationsOn()) {
-            resultIcon.scaleX = 0.5f
-            resultIcon.scaleY = 0.5f
-            resultIcon.animate().scaleX(1f).scaleY(1f).setDuration(420).setInterpolator(OvershootInterpolator(3f)).start()
+            binding.resultIcon.scaleX = 0.5f
+            binding.resultIcon.scaleY = 0.5f
+            binding.resultIcon.animate().scaleX(1f).scaleY(1f).setDuration(420).setInterpolator(OvershootInterpolator(3f)).start()
         }
-        findViewById<androidx.core.widget.NestedScrollView>(R.id.scroll).smoothScrollTo(0, 0)
-        findViewById<com.google.android.material.appbar.AppBarLayout>(R.id.appBar).setExpanded(true, true)
+        binding.scroll.smoothScrollTo(0, 0)
+        binding.appBar.setExpanded(true, true)
     }
 
     private fun animationsOn(): Boolean = StatusStyle.animationsOn()

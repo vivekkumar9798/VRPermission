@@ -8,10 +8,6 @@ import android.view.MotionEvent
 import android.view.View
 import android.view.ViewGroup
 import android.view.animation.OvershootInterpolator
-import android.widget.Button
-import android.widget.ImageView
-import android.widget.LinearLayout
-import android.widget.TextView
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
@@ -24,12 +20,14 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.transition.AutoTransition
 import androidx.transition.TransitionManager
-import com.google.android.material.appbar.MaterialToolbar
-import com.google.android.material.card.MaterialCardView
 import com.google.android.material.chip.Chip
 import com.tecorb.vrpermission.R
+import com.tecorb.vrpermission.databinding.ActivityFragmentDemoBinding
+import com.tecorb.vrpermission.databinding.FragmentCameraBinding
+import com.tecorb.vrpermission.databinding.ItemCardBinding
 import com.tecorb.vrpermission.strings.AppStrings
 import com.tecorb.vrpermission.ui.common.StatusStyle
+import com.tecorb.vrpermission.ui.common.appendBelow
 import io.github.vivekkumar9798.permission.core.PermissionManager
 import io.github.vivekkumar9798.permission.core.permissionManager
 import io.github.vivekkumar9798.permission.model.Permission
@@ -49,15 +47,16 @@ class FragmentDemoActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
-        setContentView(R.layout.activity_fragment_demo)
-        findViewById<MaterialToolbar>(R.id.toolbar).setNavigationOnClickListener { onBackPressedDispatcher.onBackPressed() }
+        val binding = ActivityFragmentDemoBinding.inflate(layoutInflater)
+        setContentView(binding.root)
+        binding.toolbar.setNavigationOnClickListener { onBackPressedDispatcher.onBackPressed() }
         if (savedInstanceState == null) {
             supportFragmentManager.beginTransaction().replace(R.id.fragmentContainer, CameraFragment()).commit()
         }
     }
 }
 
-class CameraFragment : Fragment(R.layout.fragment_camera) {
+class CameraFragment : Fragment() {
     private data class Row(val permission: Permission, val title: String, val subtitle: String, val ui: PermissionUi)
 
     private val rows = listOf(
@@ -73,9 +72,16 @@ class CameraFragment : Fragment(R.layout.fragment_camera) {
         denied = PermissionTexts(),
         permanentlyDenied = PermissionTexts(),
     )
+    private var _binding: FragmentCameraBinding? = null
+    private val binding get() = _binding!!
     private lateinit var permissions: PermissionManager
     private var pulse: AnimatorSet? = null
     private var lastCamera: PermissionStatus? = null
+
+    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
+        _binding = FragmentCameraBinding.inflate(inflater, container, false)
+        return binding.root
+    }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         permissions = permissionManager().apply { ui = BottomSheetPermissionUi() }
@@ -84,22 +90,20 @@ class CameraFragment : Fragment(R.layout.fragment_camera) {
             insets
         }
 
-        val content = view.findViewById<LinearLayout>(R.id.content)
-        val heroIcon = view.findViewById<ImageView>(R.id.heroIcon)
-        heroIcon.setImageResource(PermissionIcons.iconFor(Permission.CAMERA))
-        view.findViewById<Button>(R.id.heroAction).setOnClickListener { requestCamera() }
-        view.findViewById<Button>(R.id.heroSettings).setOnClickListener { permissions.openAppSettings() }
+        binding.heroIcon.setImageResource(PermissionIcons.iconFor(Permission.CAMERA))
+        binding.heroAction.setOnClickListener { requestCamera() }
+        binding.heroSettings.setOnClickListener { permissions.openAppSettings() }
 
         val chips = rows.mapIndexed { index, row ->
-            row.permission to addRow(content, row, index)
+            row.permission to addRow(row, index)
         }.toMap()
 
-        if (savedInstanceState == null) animateIntro(view)
+        if (savedInstanceState == null) animateIntro()
 
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
                 permissions.observePermissionChanges(listOf(Permission.CAMERA) + rows.map { it.permission }).collect { statuses ->
-                    statuses[Permission.CAMERA]?.let { bindCamera(view, it) }
+                    statuses[Permission.CAMERA]?.let { bindCamera(it) }
                     statuses.forEach { (permission, status) -> chips[permission]?.let { StatusStyle.bind(it, status) } }
                 }
             }
@@ -109,27 +113,27 @@ class CameraFragment : Fragment(R.layout.fragment_camera) {
     override fun onDestroyView() {
         pulse?.cancel()
         pulse = null
+        _binding = null
         super.onDestroyView()
     }
 
     private fun requestCamera() {
         viewLifecycleOwner.lifecycleScope.launch {
             val result = permissions.awaitPermission(Permission.CAMERA, prompts)
-            view?.let { bindCamera(it, result[Permission.CAMERA] ?: return@launch) }
+            if (_binding != null) bindCamera(result[Permission.CAMERA] ?: return@launch)
         }
     }
 
-    private fun bindCamera(root: View, status: PermissionStatus) {
+    private fun bindCamera(status: PermissionStatus) {
         val previous = lastCamera
         lastCamera = status
-        val heroContent = root.findViewById<ViewGroup>(R.id.heroContent)
         if (previous != null && previous != status) {
-            TransitionManager.beginDelayedTransition(heroContent, AutoTransition().setDuration(240).setInterpolator(emphasized))
+            TransitionManager.beginDelayedTransition(binding.heroContent, AutoTransition().setDuration(240).setInterpolator(emphasized))
         }
-        StatusStyle.bind(root.findViewById(R.id.heroStatus), status)
-        val message = root.findViewById<TextView>(R.id.heroMessage)
-        val action = root.findViewById<Button>(R.id.heroAction)
-        val settings = root.findViewById<Button>(R.id.heroSettings)
+        StatusStyle.bind(binding.heroStatus, status)
+        val message = binding.heroMessage
+        val action = binding.heroAction
+        val settings = binding.heroSettings
         message.text = when (status) {
             PermissionStatus.Granted -> AppStrings.CAMERA_MSG_GRANTED
             is PermissionStatus.Denied -> AppStrings.CAMERA_MSG_DENIED
@@ -145,13 +149,13 @@ class CameraFragment : Fragment(R.layout.fragment_camera) {
         action.isEnabled = status !is PermissionStatus.Granted && status !is PermissionStatus.Unavailable &&
             status != PermissionStatus.PermanentlyDenied
         settings.visibility = if (status.requiresSettings) View.VISIBLE else View.GONE
-        if (status.isGranted && previous != null && !previous.isGranted) celebrate(root)
+        if (status.isGranted && previous != null && !previous.isGranted) celebrate()
     }
 
-    private fun celebrate(root: View) {
+    private fun celebrate() {
         if (!StatusStyle.animationsOn()) return
-        val icon = root.findViewById<ImageView>(R.id.heroIcon)
-        val ring = root.findViewById<View>(R.id.heroRing)
+        val icon = binding.heroIcon
+        val ring = binding.heroRing
         pulse?.cancel()
         icon.setImageResource(R.drawable.ic_check)
         val iconBounce = AnimatorSet().apply {
@@ -177,19 +181,19 @@ class CameraFragment : Fragment(R.layout.fragment_camera) {
         }
     }
 
-    private fun animateIntro(root: View) {
+    private fun animateIntro() {
         if (!StatusStyle.animationsOn()) return
-        val icon = root.findViewById<ImageView>(R.id.heroIcon)
+        val icon = binding.heroIcon
         icon.scaleX = 0.4f
         icon.scaleY = 0.4f
         icon.alpha = 0f
         icon.animate().scaleX(1f).scaleY(1f).alpha(1f).setStartDelay(120).setDuration(520)
             .setInterpolator(OvershootInterpolator(2.5f)).start()
-        val hero = root.findViewById<View>(R.id.heroCard)
+        val hero = binding.heroCard
         hero.alpha = 0f
         hero.translationY = 24 * resources.displayMetrics.density
         hero.animate().alpha(1f).translationY(0f).setDuration(380).setInterpolator(emphasized).start()
-        idlePulse(root.findViewById(R.id.heroRing))
+        idlePulse(binding.heroRing)
     }
 
     private fun idlePulse(ring: View) {
@@ -207,12 +211,14 @@ class CameraFragment : Fragment(R.layout.fragment_camera) {
         animator.start()
     }
 
-    private fun addRow(content: LinearLayout, row: Row, index: Int): Chip {
-        val card = LayoutInflater.from(content.context).inflate(R.layout.item_card, content, false) as MaterialCardView
-        card.findViewById<ImageView>(R.id.icon).setImageResource(PermissionIcons.iconFor(row.permission))
-        card.findViewById<TextView>(R.id.title).text = row.title
-        card.findViewById<TextView>(R.id.subtitle).text = row.subtitle
-        card.findViewById<View>(R.id.chevron).visibility = View.GONE
+    private fun addRow(row: Row, index: Int): Chip {
+        val content = binding.content
+        val item = ItemCardBinding.inflate(LayoutInflater.from(content.context), content, false)
+        val card = item.root
+        item.icon.setImageResource(PermissionIcons.iconFor(row.permission))
+        item.title.text = row.title
+        item.subtitle.text = row.subtitle
+        item.chevron.visibility = View.GONE
         card.setOnClickListener {
             permissions.request(
                 PermissionRequest(listOf(row.permission), prompts),
@@ -220,14 +226,14 @@ class CameraFragment : Fragment(R.layout.fragment_camera) {
             ) { }
         }
         pressFeedback(card)
-        content.addView(card)
+        content.appendBelow(card)
         if (StatusStyle.animationsOn()) {
             card.alpha = 0f
             card.translationY = 20 * resources.displayMetrics.density
             card.animate().alpha(1f).translationY(0f).setStartDelay(180L + index * 60L).setDuration(360)
                 .setInterpolator(emphasized).start()
         }
-        return card.findViewById(R.id.status)
+        return item.status
     }
 
     private fun pressFeedback(view: View) {

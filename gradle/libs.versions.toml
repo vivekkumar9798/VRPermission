@@ -24,11 +24,13 @@ libActivity = "1.10.1"
 libFragment = "1.8.8"
 libLifecycle = "2.8.7"
 libCoroutines = "1.10.2"
+libConstraintlayout = "2.1.4"
 libComposeBom = "2025.05.01"
 
 [libraries]
 lib-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "libCoreKtx" }
 lib-appcompat = { group = "androidx.appcompat", name = "appcompat", version.ref = "libAppcompat" }
+lib-constraintlayout = { group = "androidx.constraintlayout", name = "constraintlayout", version.ref = "libConstraintlayout" }
 lib-material = { group = "com.google.android.material", name = "material", version.ref = "libMaterial" }
 lib-activity = { group = "androidx.activity", name = "activity", version.ref = "libActivity" }
 lib-activity-compose = { group = "androidx.activity", name = "activity-compose", version.ref = "libActivity" }

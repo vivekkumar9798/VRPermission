@@ -32,13 +32,13 @@ All clips are from the sample app in this repo, running on Android 16.
 repositories { maven("https://jitpack.io") }
 
 dependencies {
-    implementation("com.github.vivekkumar9798.VRPermission:VRPermission:1.0.2")
-    implementation("com.github.vivekkumar9798.VRPermission:VRPermission-ui:1.0.2")
-    implementation("com.github.vivekkumar9798.VRPermission:VRPermission-compose:1.0.2")
+    implementation("com.github.vivekkumar9798.VRPermission:VRPermission:1.0.3")
+    implementation("com.github.vivekkumar9798.VRPermission:VRPermission-ui:1.0.3")
+    implementation("com.github.vivekkumar9798.VRPermission:VRPermission-compose:1.0.3")
 }
 ```
 
-You only need the core module. Add `-ui` for the Material prompts and `-compose` for Compose.
+You only need the core module. Add `-ui` for the Material prompts and `-compose` for Compose. The `-ui` prompts are laid out with ConstraintLayout, so `-ui` brings in `androidx.constraintlayout` 2.1.4 or newer.
 
 ## Package layout
 
@@ -321,6 +321,8 @@ The `app` module shows each feature:
 - a scenario list and a live status card for every permission;
 - a picker for the prompt style;
 - a Fragment demo and a Compose demo.
+
+The View screens use View Binding (no `findViewById`) and ConstraintLayout for every layout. Rows added at runtime are stacked with the small `appendBelow()` helper in `ui/common/ConstraintStack.kt`.
 
 You can start a request from adb with `adb shell am start -n com.tecorb.vrpermission/.ui.main.MainActivity --es request camera`, and open a demo with `--es open compose` or `--es open fragment`.
 
