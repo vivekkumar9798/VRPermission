@@ -32,9 +32,9 @@ All clips are from the sample app in this repo, running on Android 16.
 repositories { maven("https://jitpack.io") }
 
 dependencies {
-    implementation("com.github.vivekkumar9798.VRPermission:VRPermission:1.0.1")
-    implementation("com.github.vivekkumar9798.VRPermission:VRPermission-ui:1.0.1")
-    implementation("com.github.vivekkumar9798.VRPermission:VRPermission-compose:1.0.1")
+    implementation("com.github.vivekkumar9798.VRPermission:VRPermission:1.0.2")
+    implementation("com.github.vivekkumar9798.VRPermission:VRPermission-ui:1.0.2")
+    implementation("com.github.vivekkumar9798.VRPermission:VRPermission-compose:1.0.2")
 }
 ```
 
@@ -343,7 +343,17 @@ You can start a request from adb with `adb shell am start -n com.tecorb.vrpermis
 
 ## Requirements
 
-minSdk 24 and compileSdk 37.1. You need AGP 9 or newer and Kotlin 2.x.
+To use the library, your app needs:
+
+| | Minimum |
+|---|---|
+| minSdk | 24 (Android 7.0) |
+| compileSdk | 34 |
+| Kotlin | 2.1 |
+| Android Gradle Plugin | 8.x |
+| Java target | 1.8 or newer |
+
+Tested in an app built with AGP 8.9.1, Gradle 8.13, Kotlin 2.1.20 and compileSdk 36. Building this repo itself (the library and the sample app) needs AGP 9, Kotlin 2.4 and compileSdk 37.1.
 
 ## License
 

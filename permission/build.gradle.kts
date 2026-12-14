@@ -13,6 +13,9 @@ android {
 
     defaultConfig {
         minSdk = 24
+        aarMetadata {
+            minCompileSdk = 34
+        }
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         consumerProguardFiles("consumer-rules.pro")
@@ -44,12 +47,22 @@ android {
     }
 }
 
+
+kotlin {
+    coreLibrariesVersion = libs.versions.libKotlin.get()
+    compilerOptions {
+        languageVersion.set(org.jetbrains.kotlin.gradle.dsl.KotlinVersion.KOTLIN_2_1)
+        apiVersion.set(org.jetbrains.kotlin.gradle.dsl.KotlinVersion.KOTLIN_2_1)
+        freeCompilerArgs.add("-Xsuppress-version-warnings")
+    }
+}
+
 dependencies {
-    api(libs.androidx.fragment)
-    api(libs.androidx.activity)
-    api(libs.kotlinx.coroutines.android)
-    implementation(libs.androidx.core.ktx)
-    implementation(libs.androidx.lifecycle.runtime)
+    api(libs.lib.fragment)
+    api(libs.lib.activity)
+    api(libs.lib.coroutines.android)
+    implementation(libs.lib.core.ktx)
+    implementation(libs.lib.lifecycle.runtime)
 
     testImplementation(libs.junit)
     testImplementation(libs.robolectric)
@@ -67,7 +80,7 @@ publishing {
         register<MavenPublication>("release") {
             groupId = "com.github.vivekkumar9798"
             artifactId = "VRPermission".let { if (System.getenv("GITHUB_PACKAGES") == "true") it.lowercase() else it }
-            version = System.getenv("VERSION") ?: "1.0.1"
+            version = System.getenv("VERSION") ?: "1.0.2"
             afterEvaluate {
                 from(components["release"])
             }

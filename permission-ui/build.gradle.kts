@@ -13,6 +13,9 @@ android {
 
     defaultConfig {
         minSdk = 24
+        aarMetadata {
+            minCompileSdk = 34
+        }
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         consumerProguardFiles("consumer-rules.pro")
@@ -44,11 +47,21 @@ android {
     }
 }
 
+
+kotlin {
+    coreLibrariesVersion = libs.versions.libKotlin.get()
+    compilerOptions {
+        languageVersion.set(org.jetbrains.kotlin.gradle.dsl.KotlinVersion.KOTLIN_2_1)
+        apiVersion.set(org.jetbrains.kotlin.gradle.dsl.KotlinVersion.KOTLIN_2_1)
+        freeCompilerArgs.add("-Xsuppress-version-warnings")
+    }
+}
+
 dependencies {
     api(project(":permission"))
-    implementation(libs.androidx.core.ktx)
-    implementation(libs.material)
-    implementation(libs.androidx.appcompat)
+    implementation(libs.lib.core.ktx)
+    implementation(libs.lib.material)
+    implementation(libs.lib.appcompat)
 
     testImplementation(libs.junit)
 }
@@ -58,7 +71,7 @@ publishing {
         register<MavenPublication>("release") {
             groupId = "com.github.vivekkumar9798"
             artifactId = "VRPermission-ui".let { if (System.getenv("GITHUB_PACKAGES") == "true") it.lowercase() else it }
-            version = System.getenv("VERSION") ?: "1.0.1"
+            version = System.getenv("VERSION") ?: "1.0.2"
             afterEvaluate {
                 from(components["release"])
             }

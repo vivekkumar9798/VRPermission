@@ -14,6 +14,9 @@ android {
 
     defaultConfig {
         minSdk = 24
+        aarMetadata {
+            minCompileSdk = 34
+        }
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         consumerProguardFiles("consumer-rules.pro")
@@ -48,15 +51,25 @@ android {
     }
 }
 
+
+kotlin {
+    coreLibrariesVersion = libs.versions.libKotlin.get()
+    compilerOptions {
+        languageVersion.set(org.jetbrains.kotlin.gradle.dsl.KotlinVersion.KOTLIN_2_1)
+        apiVersion.set(org.jetbrains.kotlin.gradle.dsl.KotlinVersion.KOTLIN_2_1)
+        freeCompilerArgs.add("-Xsuppress-version-warnings")
+    }
+}
+
 dependencies {
     api(project(":permission"))
-    implementation(libs.androidx.core.ktx)
-    implementation(platform(libs.androidx.compose.bom))
+    implementation(libs.lib.core.ktx)
+    implementation(platform(libs.lib.compose.bom))
     api(libs.androidx.compose.runtime)
     implementation(libs.androidx.compose.ui)
     implementation(libs.androidx.compose.material3)
-    implementation(libs.androidx.activity.compose)
-    implementation(libs.androidx.lifecycle.runtime.compose)
+    implementation(libs.lib.activity.compose)
+    implementation(libs.lib.lifecycle.runtime.compose)
 
     testImplementation(libs.junit)
 
@@ -72,7 +85,7 @@ publishing {
         register<MavenPublication>("release") {
             groupId = "com.github.vivekkumar9798"
             artifactId = "VRPermission-compose".let { if (System.getenv("GITHUB_PACKAGES") == "true") it.lowercase() else it }
-            version = System.getenv("VERSION") ?: "1.0.1"
+            version = System.getenv("VERSION") ?: "1.0.2"
             afterEvaluate {
                 from(components["release"])
             }

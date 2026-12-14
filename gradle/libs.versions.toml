@@ -16,8 +16,27 @@ coroutines = "1.11.0"
 coroutinesTest = "1.10.2"
 composeBom = "2026.12.00"
 robolectric = "4.17"
+libKotlin = "2.1.20"
+libCoreKtx = "1.16.0"
+libAppcompat = "1.7.1"
+libMaterial = "1.12.0"
+libActivity = "1.10.1"
+libFragment = "1.8.8"
+libLifecycle = "2.8.7"
+libCoroutines = "1.10.2"
+libComposeBom = "2025.05.01"
 
 [libraries]
+lib-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "libCoreKtx" }
+lib-appcompat = { group = "androidx.appcompat", name = "appcompat", version.ref = "libAppcompat" }
+lib-material = { group = "com.google.android.material", name = "material", version.ref = "libMaterial" }
+lib-activity = { group = "androidx.activity", name = "activity", version.ref = "libActivity" }
+lib-activity-compose = { group = "androidx.activity", name = "activity-compose", version.ref = "libActivity" }
+lib-fragment = { group = "androidx.fragment", name = "fragment-ktx", version.ref = "libFragment" }
+lib-lifecycle-runtime = { group = "androidx.lifecycle", name = "lifecycle-runtime-ktx", version.ref = "libLifecycle" }
+lib-lifecycle-runtime-compose = { group = "androidx.lifecycle", name = "lifecycle-runtime-compose", version.ref = "libLifecycle" }
+lib-coroutines-android = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-android", version.ref = "libCoroutines" }
+lib-compose-bom = { group = "androidx.compose", name = "compose-bom", version.ref = "libComposeBom" }
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
 androidx-appcompat = { group = "androidx.appcompat", name = "appcompat", version.ref = "appcompat" }
 androidx-activity = { group = "androidx.activity", name = "activity", version.ref = "activity" }
