@@ -18,8 +18,8 @@ import org.w3c.dom.Element
 
 /**
  * Warns when an app uses a Permission constant whose manifest permission is not declared.
- * At runtime the library reports such a permission as Unavailable(NOT_DECLARED) and never asks
- * for it, which is easy to miss.
+ * At runtime the library reports such a permission as Unavailable(NOT_DECLARED) and never shows
+ * the permission dialog for it, which is easy to miss.
  */
 class MissingManifestPermissionDetector : Detector(), SourceCodeScanner {
 
@@ -77,7 +77,7 @@ class MissingManifestPermissionDetector : Detector(), SourceCodeScanner {
         val list = missing.joinToString(", ") { "`$it`" }
         val need = if (entry is Requirements.Special) "needs one of $list" else "needs $list"
         return "`Permission.$name` $need in AndroidManifest.xml. Without it the library reports " +
-            "`Unavailable(NOT_DECLARED)` and never asks the user."
+            "`Unavailable(NOT_DECLARED)` and never shows the permission dialog."
     }
 
     companion object {

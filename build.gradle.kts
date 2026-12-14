@@ -5,6 +5,18 @@ plugins {
     alias(libs.plugins.kotlin.compose) apply false
     alias(libs.plugins.kotlin.jvm) apply false
     alias(libs.plugins.binary.compatibility.validator)
+    alias(libs.plugins.dokka)
+}
+
+// One API reference site for the three libraries: ./gradlew dokkaGenerate, output in build/dokka/html.
+dependencies {
+    dokka(project(":permission"))
+    dokka(project(":permission-ui"))
+    dokka(project(":permission-compose"))
+}
+
+dokka {
+    moduleName.set("VRPermission")
 }
 
 // Public API dumps live in each library's api/ folder. CI runs apiCheck, so a change to the

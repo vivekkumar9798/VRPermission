@@ -31,7 +31,7 @@ import java.util.concurrent.atomic.AtomicLong
  * in the ViewModel and call [request] from a coroutine. The screen calls [bind] (or
  * `BindPermissionRequester` in Compose), and runs the requests while it is started. A request
  * made while no screen is bound waits for one. A request that is running when the screen
- * rotates goes on, and its result still reaches the ViewModel.
+ * rotates continues, and its result still reaches the ViewModel.
  *
  * ```
  * class ScanViewModel(app: Application) : AndroidViewModel(app) {
@@ -74,7 +74,7 @@ public class PermissionRequester @JvmOverloads constructor(
         _statuses.value = evaluate()
     }
 
-    /** Asks for the permissions and suspends until the request finishes. Waits for a bound screen first. */
+    /** Requests the permissions and suspends until the request finishes. If no screen is bound, it first waits for one. */
     public suspend fun request(request: PermissionRequest): PermissionResult {
         val pending = Pending(ids.incrementAndGet(), request)
         _pending.update { it + pending }

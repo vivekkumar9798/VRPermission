@@ -18,6 +18,7 @@ composeBom = "2026.12.00"
 robolectric = "4.17"
 binaryCompatibilityValidator = "0.18.1"
 lint = "32.5.3"
+dokka = "2.3.1"
 libKotlin = "2.1.20"
 libCoreKtx = "1.16.0"
 libAppcompat = "1.7.1"
@@ -74,6 +75,7 @@ androidx-espresso-core = { group = "androidx.test.espresso", name = "espresso-co
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
 android-library = { id = "com.android.library", version.ref = "agp" }
+dokka = { id = "org.jetbrains.dokka", version.ref = "dokka" }
 kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
 kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
 binary-compatibility-validator = { id = "org.jetbrains.kotlinx.binary-compatibility-validator", version.ref = "binaryCompatibilityValidator" }

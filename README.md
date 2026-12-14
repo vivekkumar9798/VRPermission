@@ -317,9 +317,9 @@ val statuses by viewModel.permissions.statuses.collectAsState()
 ```
 
 - A request made while no screen is bound waits until one is.
-- A request that is running when the screen rotates goes on, and its result still reaches the ViewModel.
+- A request that is running when the screen rotates continues, and its result still reaches the ViewModel.
 - Cancelling the coroutine, for example when the ViewModel is cleared, cancels the request.
-- `statuses` holds the status of each `watched` permission. It updates after each request and whenever a bound screen resumes, so changes made in Settings show up.
+- `statuses` holds the status of each `watched` permission. It updates after each request and whenever a bound screen resumes, so it also reflects changes the user makes in Settings.
 - The Compose binder runs requests one at a time. It takes an optional `prompt` lambda, like `PermissionPrompts`, for your own prompt design.
 
 ## TedPermission-style builder
@@ -367,7 +367,7 @@ VRPermission.eventListener = PermissionEventListener { event ->
 }
 ```
 
-Every request, from Activities, Fragments, coroutines, the builder or Compose, sends these events on the main thread. Each one carries the permissions and the request's `tag`, so you can tell features apart. If the listener throws, the error is logged and the flow goes on.
+Every request, from Activities, Fragments, coroutines, the builder or Compose, sends these events on the main thread. Each one carries the permissions and the request's `tag`, so you can tell features apart. If the listener throws an exception, the library logs it and the flow continues.
 
 ## Manifest
 
@@ -375,10 +375,11 @@ Declare every permission you request, exactly as you would without this library.
 
 The library itself declares no permissions and no hardware features.
 
-The library also ships a lint check, `VRPermissionNotDeclared`, that catches this at build time. It warns when your code uses a `Permission` constant or group whose manifest permission is missing. It checks every API level from your `minSdk` up, using your `targetSdk`, so it also catches permissions that only newer Android versions need (such as `POST_NOTIFICATIONS` or `READ_MEDIA_IMAGES`) and `maxSdkVersion` limits that end too early. It runs with `./gradlew lint` and in Android Studio, with no setup.
+The library also ships a lint check, `VRPermissionNotDeclared`, that catches missing declarations at build time. It warns when your code uses a `Permission` constant or group whose manifest permission is missing. It checks every API level from your `minSdk` upward, using your `targetSdk`, so it also catches permissions that only newer Android versions need (such as `POST_NOTIFICATIONS` or `READ_MEDIA_IMAGES`) and `maxSdkVersion` limits that end too early. It runs with `./gradlew lint` and in Android Studio, and needs no setup.
 
 ## Docs
 
+- [API reference](https://vivekkumar9798.github.io/VRPermission/): every public class and function in the three libraries. Build it locally with `./gradlew dokkaGenerate`; the site is written to `build/dokka/html`.
 - [Compatibility matrix](docs/COMPATIBILITY_MATRIX.md): what each permission maps to on each Android version.
 - [Google Play policy](docs/PLAY_POLICY.md): restricted permissions and how to get them approved.
 - [Migrating from TedPermission](docs/MIGRATION_FROM_TEDPERMISSION.md).
@@ -406,7 +407,7 @@ You can start a request from adb with `adb shell am start -n com.tecorb.vrpermis
 - The core unit tests (JVM and Robolectric) cover the state machine, status evaluation, the per-version catalog, persistence, the Settings intents and the translations.
 - The `-ui` tests show the dialog, bottom sheet and full-screen prompts in an Activity and check their text, buttons, chips, callbacks and language.
 - The `-compose` tests cover `rememberPermissionState` and the other state holders: results, prompts, cancelling, custom prompts, language and a request that survives state restoration.
-- The `permission-lint` tests cover the manifest check across API levels, `maxSdkVersion`, Settings-based permissions and groups. A test in `:permission` keeps the check's table in step with the permission catalog; after changing the catalog, run `./gradlew :permission:testDebugUnitTest --tests '*LintTableTest*' -PupdateLintTable`.
+- The `permission-lint` tests cover the manifest check across API levels, `maxSdkVersion`, Settings-based permissions and groups. A test in `:permission` keeps the lint check's table in sync with the permission catalog. After you change the catalog, run `./gradlew :permission:testDebugUnitTest --tests '*LintTableTest*' -PupdateLintTable`.
 - `apiCheck` compares each library's public API with its `api/*.api` file. If you change the public API on purpose, run `./gradlew apiDump` and commit the updated file.
 - The instrumented tests run the real host Fragment on a device. They cover:
   - permissions that need no dialog on the device's version;
