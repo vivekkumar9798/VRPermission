@@ -91,7 +91,7 @@ publishing {
         register<MavenPublication>("release") {
             groupId = "com.github.vivekkumar9798"
             artifactId = "VRPermission-compose".let { if (System.getenv("GITHUB_PACKAGES") == "true") it.lowercase() else it }
-            version = System.getenv("VERSION") ?: "1.0.3"
+            version = System.getenv("VERSION") ?: "1.1.0"
             afterEvaluate {
                 from(components["release"])
             }
