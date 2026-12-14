@@ -66,6 +66,8 @@ dependencies {
     implementation(libs.lib.constraintlayout)
 
     testImplementation(libs.junit)
+    testImplementation(libs.robolectric)
+    testImplementation(libs.androidx.test.core)
 }
 
 publishing {
