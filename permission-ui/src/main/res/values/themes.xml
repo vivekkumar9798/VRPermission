@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="VRPermission.Theme" parent="Theme.Material3.DayNight.NoActionBar" />
+
+    <style name="VRPermission.Theme.FullScreen" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="android:windowIsFloating">false</item>
+        <item name="android:windowBackground">?attr/colorSurface</item>
+        <item name="android:windowAnimationStyle">@style/VRPermission.Animation.Screen</item>
+    </style>
+
+    <style name="VRPermission.Animation.Dialog" parent="">
+        <item name="android:windowEnterAnimation">@anim/vrp_dialog_enter</item>
+        <item name="android:windowExitAnimation">@anim/vrp_dialog_exit</item>
+    </style>
+
+    <style name="VRPermission.Animation.Screen" parent="">
+        <item name="android:windowEnterAnimation">@anim/vrp_screen_enter</item>
+        <item name="android:windowExitAnimation">@anim/vrp_screen_exit</item>
+    </style>
+
+    <style name="VRPermission.Button.Primary" parent="Widget.Material3.Button">
+        <item name="android:minHeight">56dp</item>
+        <item name="android:textAllCaps">false</item>
+    </style>
+
+    <style name="VRPermission.Button.Secondary" parent="Widget.Material3.Button.TonalButton">
+        <item name="android:minHeight">52dp</item>
+        <item name="android:textAllCaps">false</item>
+    </style>
+
+    <style name="VRPermission.Button.Text" parent="Widget.Material3.Button.TextButton">
+        <item name="android:minHeight">48dp</item>
+        <item name="android:textAllCaps">false</item>
+    </style>
+</resources>

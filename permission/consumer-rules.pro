@@ -1,0 +1,1 @@
+-keep class io.github.vivekkumar9798.permission.host.PermissionHostFragment { <init>(); }

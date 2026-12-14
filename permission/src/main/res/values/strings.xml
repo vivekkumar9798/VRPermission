@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vrp_rationale_title">Permission needed</string>
+    <string name="vrp_rationale_message">%1$s access is needed for this feature.</string>
+    <string name="vrp_continue">Continue</string>
+    <string name="vrp_not_now">Not now</string>
+    <string name="vrp_denied_title">Permission denied</string>
+    <string name="vrp_denied_message">Without %1$s access this feature cannot work.</string>
+    <string name="vrp_try_again">Try again</string>
+    <string name="vrp_close">Close</string>
+    <string name="vrp_settings">Settings</string>
+    <string name="vrp_permanent_title">Allow in Settings</string>
+    <string name="vrp_permanent_message">%1$s access is turned off. Open Settings, go to Permissions and allow it.</string>
+    <string name="vrp_open_settings">Open Settings</string>
+    <string name="vrp_settings_required_title">Allow %1$s</string>
+    <string name="vrp_settings_required_message">Turn on \"%1$s\" for this app on the next screen.</string>
+</resources>

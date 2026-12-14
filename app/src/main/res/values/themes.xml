@@ -1,0 +1,12 @@
+<resources>
+    <style name="Base.Theme.VRPermission" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="android:windowAnimationStyle">@style/VRPermission.ActivityAnimation</item>
+    </style>
+
+    <style name="Theme.VRPermission" parent="Base.Theme.VRPermission" />
+
+    <style name="VRPermission.ActivityAnimation" parent="@android:style/Animation.Activity">
+        <item name="android:activityOpenEnterAnimation">@anim/screen_open_enter</item>
+        <item name="android:activityCloseExitAnimation">@anim/screen_close_exit</item>
+    </style>
+</resources>

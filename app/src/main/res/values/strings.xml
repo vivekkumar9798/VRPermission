@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">VRPermission</string>
+    <string name="accessibility_description">VRPermission sample accessibility service. It does nothing.</string>
+    <string name="camera_rationale">The camera is used to scan documents.</string>
+</resources>
