@@ -17,22 +17,22 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.callbackFlow
 import kotlinx.coroutines.flow.distinctUntilChanged
 
-object LocationServices {
+public object LocationServices {
     @JvmStatic
-    fun isEnabled(context: Context): Boolean {
+    public fun isEnabled(context: Context): Boolean {
         val manager = context.getSystemService(LocationManager::class.java) ?: return false
         return LocationManagerCompat.isLocationEnabled(manager)
     }
 
     @JvmStatic
-    fun isProviderEnabled(context: Context, provider: String): Boolean =
+    public fun isProviderEnabled(context: Context, provider: String): Boolean =
         context.getSystemService(LocationManager::class.java)?.isProviderEnabled(provider) == true
 
     @JvmStatic
-    fun settingsIntent(): Intent = Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS)
+    public fun settingsIntent(): Intent = Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS)
 
     @JvmStatic
-    fun openSettings(context: Context): Boolean = try {
+    public fun openSettings(context: Context): Boolean = try {
         val intent = settingsIntent()
         if (context !is Activity) intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         context.startActivity(intent)
@@ -43,7 +43,7 @@ object LocationServices {
 
     @JvmStatic
     @JvmOverloads
-    fun showEnableDialog(
+    public fun showEnableDialog(
         activity: Activity,
         title: CharSequence,
         message: CharSequence,
@@ -68,7 +68,7 @@ object LocationServices {
     }
 
     @JvmStatic
-    fun observe(context: Context): Flow<Boolean> = callbackFlow {
+    public fun observe(context: Context): Flow<Boolean> = callbackFlow {
         val appContext = context.applicationContext
         trySend(isEnabled(appContext))
         val receiver = object : BroadcastReceiver() {

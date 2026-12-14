@@ -29,6 +29,9 @@ jobs:
       - name: Unit tests
         run: ./gradlew :permission:testDebugUnitTest
 
+      - name: Public API check
+        run: ./gradlew apiCheck
+
       - name: Lint
         run: ./gradlew :permission:lintDebug :permission-ui:lintDebug :permission-compose:lintDebug :app:lintDebug
 

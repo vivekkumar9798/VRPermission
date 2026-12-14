@@ -24,19 +24,19 @@ import io.github.vivekkumar9798.permission.strings.VRPermissionStrings
 import io.github.vivekkumar9798.permission.ui.PermissionPrompt
 import io.github.vivekkumar9798.permission.ui.PromptCallback
 
-class PermissionFlowController(
+public class PermissionFlowController(
     context: Context,
     activityProvider: () -> Activity?,
     private val host: Host,
 ) {
-    interface Host {
-        fun launchRuntime(manifestPermissions: Array<String>)
-        fun launchSettings(intent: Intent)
-        fun showPrompt(prompt: PermissionPrompt, callback: PromptCallback)
-        fun dismissPrompt()
-        fun onFinished(result: PermissionResult)
-        fun onStateChanged() {}
-        fun onIdle() {}
+    public interface Host {
+        public fun launchRuntime(manifestPermissions: Array<String>)
+        public fun launchSettings(intent: Intent)
+        public fun showPrompt(prompt: PermissionPrompt, callback: PromptCallback)
+        public fun dismissPrompt()
+        public fun onFinished(result: PermissionResult)
+        public fun onStateChanged() {}
+        public fun onIdle() {}
     }
 
     private enum class Outstanding { RUNTIME, SETTINGS }
@@ -48,15 +48,15 @@ class PermissionFlowController(
     private var outstandingId: String? = null
     private var draining = false
 
-    val isActive: Boolean get() = engine.isActive
+    public val isActive: Boolean get() = engine.isActive
 
-    val isBusy: Boolean get() = engine.isActive || draining
+    public val isBusy: Boolean get() = engine.isActive || draining
 
-    val currentRequest: PermissionRequest? get() = engine.snapshot?.request
+    public val currentRequest: PermissionRequest? get() = engine.snapshot?.request
 
-    fun status(permission: Permission): PermissionStatus = engine.evaluate(permission)
+    public fun status(permission: Permission): PermissionStatus = engine.evaluate(permission)
 
-    fun start(request: PermissionRequest) {
+    public fun start(request: PermissionRequest) {
         VRPermission.log { VRPermissionStrings.Messages.start(request) }
         request.permissions.distinct()
             .filter { (engine.evaluate(it) as? PermissionStatus.Unavailable)?.reason == UnavailableReason.NOT_DECLARED }
@@ -64,7 +64,7 @@ class PermissionFlowController(
         execute(engine.start(request))
     }
 
-    fun onRuntimeResult(results: Map<String, Boolean>) {
+    public fun onRuntimeResult(results: Map<String, Boolean>) {
         val id = outstandingId
         outstanding = null
         outstandingId = null
@@ -73,14 +73,14 @@ class PermissionFlowController(
         execute(engine.onRuntimeResult(results))
     }
 
-    fun onSettingsReturned() {
+    public fun onSettingsReturned() {
         outstanding = null
         outstandingId = null
         if (finishDraining()) return
         execute(engine.onSettingsReturned())
     }
 
-    fun cancel(): PermissionResult? {
+    public fun cancel(): PermissionResult? {
         promptToken = null
         host.dismissPrompt()
         val id = engine.snapshot?.id
@@ -91,12 +91,12 @@ class PermissionFlowController(
         return result
     }
 
-    fun dispose() {
+    public fun dispose() {
         engine.snapshot?.id?.let(RuntimeRequestGate::release)
         outstandingId?.let(RuntimeRequestGate::release)
     }
 
-    fun saveState(): Bundle? {
+    public fun saveState(): Bundle? {
         val snapshot = engine.snapshot
         if (snapshot == null && !draining) return null
         return Bundle().apply {
@@ -107,7 +107,7 @@ class PermissionFlowController(
         }
     }
 
-    fun restoreState(state: Bundle?) {
+    public fun restoreState(state: Bundle?) {
         if (state == null) return
         state.getBundle(KEY_SNAPSHOT)?.let(FlowBundles::decodeSnapshot)?.let(engine::restore)
         outstanding = state.getString(KEY_OUTSTANDING)?.let { name -> Outstanding.entries.firstOrNull { it.name == name } }
@@ -115,7 +115,7 @@ class PermissionFlowController(
         draining = state.getBoolean(KEY_DRAINING)
     }
 
-    fun resume() {
+    public fun resume() {
         val snapshot = engine.snapshot
         if (snapshot != null && outstanding == null) {
             when (snapshot.phase) {

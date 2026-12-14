@@ -2,7 +2,7 @@ package io.github.vivekkumar9798.permission.model
 
 import io.github.vivekkumar9798.permission.strings.VRPermissionStrings
 
-enum class PlayPolicy(val summary: String, val policyUrl: String?) {
+public enum class PlayPolicy(public val summary: String, public val policyUrl: String?) {
     NONE(VRPermissionStrings.PolicySummaries.NONE, null),
 
     SMS_CALL_LOG(VRPermissionStrings.PolicySummaries.SMS_CALL_LOG, VRPermissionStrings.PolicyUrls.SMS_CALL_LOG),

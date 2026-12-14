@@ -32,15 +32,15 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withContext
 
-fun interface PermissionRequestHandle {
-    fun cancel()
+public fun interface PermissionRequestHandle {
+    public fun cancel()
 }
 
-class PermissionManager private constructor(
+public class PermissionManager private constructor(
     private val activity: FragmentActivity?,
     private val fragment: Fragment?,
 ) {
-    var ui: PermissionUi? = null
+    public var ui: PermissionUi? = null
 
     private val context: Context? get() = fragment?.context ?: activity
 
@@ -53,7 +53,7 @@ class PermissionManager private constructor(
     private val evaluator: StatusEvaluator?
         get() = context?.let { c -> StatusEvaluator(AndroidPermissionEnvironment(c) { fragment?.activity ?: activity }) }
 
-    fun request(
+    public fun request(
         request: PermissionRequest,
         ui: PermissionUi? = null,
         callback: (PermissionResult) -> Unit,
@@ -85,7 +85,7 @@ class PermissionManager private constructor(
     }
 
     @JvmOverloads
-    fun requestPermission(
+    public fun requestPermission(
         permission: Permission,
         options: PermissionOptions = PermissionOptions.DEFAULT,
         tag: String? = null,
@@ -93,24 +93,24 @@ class PermissionManager private constructor(
     ): PermissionRequestHandle = request(PermissionRequest(listOf(permission), options, tag), callback = callback)
 
     @JvmOverloads
-    fun requestMultiplePermissions(
+    public fun requestMultiplePermissions(
         permissions: List<Permission>,
         options: PermissionOptions = PermissionOptions.DEFAULT,
         tag: String? = null,
         callback: (PermissionResult) -> Unit,
     ): PermissionRequestHandle = request(PermissionRequest(permissions, options, tag), callback = callback)
 
-    suspend fun awaitPermission(
+    public suspend fun awaitPermission(
         permission: Permission,
         options: PermissionOptions = PermissionOptions.DEFAULT,
     ): PermissionResult = await(PermissionRequest(listOf(permission), options))
 
-    suspend fun awaitPermissions(
+    public suspend fun awaitPermissions(
         permissions: List<Permission>,
         options: PermissionOptions = PermissionOptions.DEFAULT,
     ): PermissionResult = await(PermissionRequest(permissions, options))
 
-    suspend fun await(request: PermissionRequest, ui: PermissionUi? = null): PermissionResult =
+    public suspend fun await(request: PermissionRequest, ui: PermissionUi? = null): PermissionResult =
         withContext(Dispatchers.Main.immediate) {
             suspendCancellableCoroutine { continuation ->
                 val handle = request(request, ui) { if (continuation.isActive) continuation.resume(it) }
@@ -118,26 +118,26 @@ class PermissionManager private constructor(
             }
         }
 
-    fun checkPermission(permission: Permission): Boolean = getPermissionStatus(permission).isGranted
+    public fun checkPermission(permission: Permission): Boolean = getPermissionStatus(permission).isGranted
 
-    fun checkPermissions(permissions: List<Permission>): Boolean = permissions.all(::checkPermission)
+    public fun checkPermissions(permissions: List<Permission>): Boolean = permissions.all(::checkPermission)
 
-    fun getPermissionStatus(permission: Permission): PermissionStatus =
+    public fun getPermissionStatus(permission: Permission): PermissionStatus =
         evaluator?.evaluate(permission) ?: PermissionStatus.Unavailable(UnavailableReason.REQUEST_FAILED)
 
-    fun getPermissionStatuses(permissions: List<Permission>): Map<Permission, PermissionStatus> {
+    public fun getPermissionStatuses(permissions: List<Permission>): Map<Permission, PermissionStatus> {
         val e = evaluator ?: return permissions.associateWith { PermissionStatus.Unavailable(UnavailableReason.REQUEST_FAILED) }
         return permissions.associateWith(e::evaluate)
     }
 
-    fun shouldShowRationale(permission: Permission): Boolean =
+    public fun shouldShowRationale(permission: Permission): Boolean =
         (getPermissionStatus(permission) as? PermissionStatus.Denied)?.shouldShowRationale == true
 
-    fun openAppSettings(): Boolean = context?.let(VRPermission::openAppSettings) ?: false
+    public fun openAppSettings(): Boolean = context?.let(VRPermission::openAppSettings) ?: false
 
-    fun openSettings(permission: Permission): Boolean = context?.let { VRPermission.openSettings(it, permission) } ?: false
+    public fun openSettings(permission: Permission): Boolean = context?.let { VRPermission.openSettings(it, permission) } ?: false
 
-    fun setResultListener(listener: (PermissionResult) -> Unit) {
+    public fun setResultListener(listener: (PermissionResult) -> Unit) {
         if (!attached) return
         val host = findOrCreateHost() ?: return
         host.setResultListener(listener)
@@ -146,7 +146,7 @@ class PermissionManager private constructor(
         })
     }
 
-    fun observePermissionChanges(permissions: List<Permission>): Flow<Map<Permission, PermissionStatus>> = callbackFlow {
+    public fun observePermissionChanges(permissions: List<Permission>): Flow<Map<Permission, PermissionStatus>> = callbackFlow {
         val emit = { trySend(getPermissionStatuses(permissions)); Unit }
         emit()
         val lifecycle = lifecycleOwner.lifecycle
@@ -171,10 +171,10 @@ class PermissionManager private constructor(
         }
     }.flowOn(Dispatchers.Main.immediate).distinctUntilChanged()
 
-    fun observePermissionChanges(vararg permissions: Permission): Flow<Map<Permission, PermissionStatus>> =
+    public fun observePermissionChanges(vararg permissions: Permission): Flow<Map<Permission, PermissionStatus>> =
         observePermissionChanges(permissions.toList())
 
-    fun observePermission(permission: Permission): Flow<PermissionStatus> =
+    public fun observePermission(permission: Permission): Flow<PermissionStatus> =
         observePermissionChanges(listOf(permission)).map { it.getValue(permission) }.distinctUntilChanged()
 
     private fun findOrCreateHost(): PermissionHostFragment? {
@@ -200,15 +200,15 @@ class PermissionManager private constructor(
         if (Looper.myLooper() == Looper.getMainLooper()) block() else Handler(Looper.getMainLooper()).post(block)
     }
 
-    companion object {
+    public companion object {
         @JvmStatic
-        fun from(activity: FragmentActivity): PermissionManager = PermissionManager(activity, null)
+        public fun from(activity: FragmentActivity): PermissionManager = PermissionManager(activity, null)
 
         @JvmStatic
-        fun from(fragment: Fragment): PermissionManager = PermissionManager(null, fragment)
+        public fun from(fragment: Fragment): PermissionManager = PermissionManager(null, fragment)
     }
 }
 
-fun FragmentActivity.permissionManager(): PermissionManager = PermissionManager.from(this)
+public fun FragmentActivity.permissionManager(): PermissionManager = PermissionManager.from(this)
 
-fun Fragment.permissionManager(): PermissionManager = PermissionManager.from(this)
+public fun Fragment.permissionManager(): PermissionManager = PermissionManager.from(this)

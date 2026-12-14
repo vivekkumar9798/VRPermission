@@ -31,23 +31,23 @@ import kotlinx.coroutines.flow.callbackFlow
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.flowOn
 
-fun interface PermissionLogger {
-    fun log(message: String)
+public fun interface PermissionLogger {
+    public fun log(message: String)
 
-    companion object {
-        val NONE = PermissionLogger { }
-        val LOGCAT = PermissionLogger { Log.d(VRPermissionStrings.Messages.LOG_TAG, it) }
+    public companion object {
+        public val NONE: PermissionLogger = PermissionLogger { }
+        public val LOGCAT: PermissionLogger = PermissionLogger { Log.d(VRPermissionStrings.Messages.LOG_TAG, it) }
     }
 }
 
-object VRPermission {
+public object VRPermission {
     @JvmStatic
     @Volatile
-    var defaultUi: PermissionUi = AlertDialogPermissionUi()
+    public var defaultUi: PermissionUi = AlertDialogPermissionUi()
 
     @JvmStatic
     @Volatile
-    var logger: PermissionLogger = PermissionLogger.NONE
+    public var logger: PermissionLogger = PermissionLogger.NONE
 
     internal inline fun log(message: () -> String) {
         val current = logger
@@ -55,57 +55,57 @@ object VRPermission {
     }
 
     @JvmStatic
-    fun manager(activity: FragmentActivity): PermissionManager = PermissionManager.from(activity)
+    public fun manager(activity: FragmentActivity): PermissionManager = PermissionManager.from(activity)
 
     @JvmStatic
-    fun manager(fragment: Fragment): PermissionManager = PermissionManager.from(fragment)
+    public fun manager(fragment: Fragment): PermissionManager = PermissionManager.from(fragment)
 
     @JvmStatic
-    fun with(activity: FragmentActivity): PermissionBuilder = PermissionBuilder(PermissionManager.from(activity), activity)
+    public fun with(activity: FragmentActivity): PermissionBuilder = PermissionBuilder(PermissionManager.from(activity), activity)
 
     @JvmStatic
-    fun with(fragment: Fragment): PermissionBuilder = PermissionBuilder(PermissionManager.from(fragment), fragment.requireContext())
+    public fun with(fragment: Fragment): PermissionBuilder = PermissionBuilder(PermissionManager.from(fragment), fragment.requireContext())
 
     @JvmStatic
-    fun with(context: Context): PermissionBuilder {
+    public fun with(context: Context): PermissionBuilder {
         val activity = context.findFragmentActivity()
             ?: throw IllegalArgumentException(VRPermissionStrings.Messages.WITH_CONTEXT_NOT_ACTIVITY)
         return with(activity)
     }
 
     @JvmStatic
-    fun getPermissionStatus(context: Context, permission: Permission): PermissionStatus = evaluator(context).evaluate(permission)
+    public fun getPermissionStatus(context: Context, permission: Permission): PermissionStatus = evaluator(context).evaluate(permission)
 
     @JvmStatic
-    fun getPermissionStatuses(context: Context, permissions: List<Permission>): Map<Permission, PermissionStatus> {
+    public fun getPermissionStatuses(context: Context, permissions: List<Permission>): Map<Permission, PermissionStatus> {
         val e = evaluator(context)
         return permissions.associateWith(e::evaluate)
     }
 
     @JvmStatic
-    fun checkPermission(context: Context, permission: Permission): Boolean = getPermissionStatus(context, permission).isGranted
+    public fun checkPermission(context: Context, permission: Permission): Boolean = getPermissionStatus(context, permission).isGranted
 
     @JvmStatic
-    fun checkPermissions(context: Context, vararg permissions: Permission): Boolean {
+    public fun checkPermissions(context: Context, vararg permissions: Permission): Boolean {
         val e = evaluator(context)
         return permissions.all { e.evaluate(it).isGranted }
     }
 
     @JvmStatic
-    fun getDeniedPermissions(context: Context, permissions: List<Permission>): List<Permission> {
+    public fun getDeniedPermissions(context: Context, permissions: List<Permission>): List<Permission> {
         val e = evaluator(context)
         return permissions.filter { !e.evaluate(it).isUsable }
     }
 
     @JvmStatic
-    fun shouldShowRationale(activity: Activity, permission: Permission): Boolean =
+    public fun shouldShowRationale(activity: Activity, permission: Permission): Boolean =
         (evaluator(activity).evaluate(permission) as? PermissionStatus.Denied)?.shouldShowRationale == true
 
     @JvmStatic
-    fun appSettingsIntent(context: Context): Intent = SettingsIntents.appDetails(context.packageName)
+    public fun appSettingsIntent(context: Context): Intent = SettingsIntents.appDetails(context.packageName)
 
     @JvmStatic
-    fun settingsIntents(context: Context, permission: Permission): List<Intent> = when (permission) {
+    public fun settingsIntents(context: Context, permission: Permission): List<Intent> = when (permission) {
         is Permission.Special -> SettingsIntents.forTarget(context, SettingsTarget.ForSpecial(permission))
         is Permission.Runtime ->
             if (permission.resolve(apiLevel(context)).legacyCheck != null) SettingsIntents.appNotifications(context.packageName)
@@ -113,28 +113,28 @@ object VRPermission {
     }
 
     @JvmStatic
-    fun openAppSettings(context: Context): Boolean = startFirst(context, listOf(appSettingsIntent(context)))
+    public fun openAppSettings(context: Context): Boolean = startFirst(context, listOf(appSettingsIntent(context)))
 
     @JvmStatic
-    fun openSettings(context: Context, permission: Permission): Boolean = startFirst(context, settingsIntents(context, permission))
+    public fun openSettings(context: Context, permission: Permission): Boolean = startFirst(context, settingsIntents(context, permission))
 
     @JvmStatic
-    fun apiLevel(context: Context): ApiLevel =
+    public fun apiLevel(context: Context): ApiLevel =
         ApiLevel(android.os.Build.VERSION.SDK_INT, context.applicationInfo.targetSdkVersion)
 
     @JvmStatic
-    fun manifestPermissions(context: Context, permission: Permission): List<String> = when (permission) {
+    public fun manifestPermissions(context: Context, permission: Permission): List<String> = when (permission) {
         is Permission.Runtime -> permission.resolve(apiLevel(context)).all
         is Permission.Special -> permission.requiredDeclarations
     }
 
     @JvmStatic
-    fun resetHistory(context: Context) {
+    public fun resetHistory(context: Context) {
         PermissionHistoryStore(context).clearAll()
     }
 
     @JvmStatic
-    fun observePermissionChanges(
+    public fun observePermissionChanges(
         context: Context,
         lifecycleOwner: LifecycleOwner,
         permissions: List<Permission>,

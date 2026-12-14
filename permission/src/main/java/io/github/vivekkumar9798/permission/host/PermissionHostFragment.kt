@@ -18,7 +18,7 @@ import io.github.vivekkumar9798.permission.ui.PromptCallback
 import io.github.vivekkumar9798.permission.ui.PromptHandle
 import java.util.UUID
 
-class PermissionHostFragment : Fragment(), PermissionFlowController.Host {
+public class PermissionHostFragment : Fragment(), PermissionFlowController.Host {
     internal class Pending(
         val request: PermissionRequest,
         var callback: ((PermissionResult) -> Unit)?,

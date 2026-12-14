@@ -1,0 +1,26 @@
+public final class io/github/vivekkumar9798/permission/ui/BottomSheetPermissionUi : io/github/vivekkumar9798/permission/ui/PermissionUi {
+	public fun <init> ()V
+	public fun <init> (I)V
+	public fun <init> (II)V
+	public synthetic fun <init> (IIILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun show (Landroid/app/Activity;Lio/github/vivekkumar9798/permission/ui/PermissionPrompt;Lio/github/vivekkumar9798/permission/ui/PromptCallback;)Lio/github/vivekkumar9798/permission/ui/PromptHandle;
+}
+
+public final class io/github/vivekkumar9798/permission/ui/FullScreenPermissionUi : io/github/vivekkumar9798/permission/ui/PermissionUi {
+	public fun <init> ()V
+	public fun <init> (I)V
+	public fun <init> (II)V
+	public fun <init> (IILjava/util/Set;)V
+	public fun <init> (IILjava/util/Set;Lio/github/vivekkumar9798/permission/ui/PermissionUi;)V
+	public synthetic fun <init> (IILjava/util/Set;Lio/github/vivekkumar9798/permission/ui/PermissionUi;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun show (Landroid/app/Activity;Lio/github/vivekkumar9798/permission/ui/PermissionPrompt;Lio/github/vivekkumar9798/permission/ui/PromptCallback;)Lio/github/vivekkumar9798/permission/ui/PromptHandle;
+}
+
+public final class io/github/vivekkumar9798/permission/ui/MaterialDialogPermissionUi : io/github/vivekkumar9798/permission/ui/PermissionUi {
+	public fun <init> ()V
+	public fun <init> (I)V
+	public fun <init> (II)V
+	public synthetic fun <init> (IIILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun show (Landroid/app/Activity;Lio/github/vivekkumar9798/permission/ui/PermissionPrompt;Lio/github/vivekkumar9798/permission/ui/PromptCallback;)Lio/github/vivekkumar9798/permission/ui/PromptHandle;
+}
+

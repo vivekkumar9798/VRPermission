@@ -56,7 +56,7 @@ import io.github.vivekkumar9798.permission.ui.PromptDefaults
 import kotlinx.coroutines.delay
 
 @Composable
-fun PermissionPrompts(
+public fun PermissionPrompts(
     state: PermissionFlowState,
     content: @Composable (prompt: PermissionPrompt, callback: PromptCallback) -> Unit = { prompt, callback ->
         DefaultPermissionPrompt(prompt, callback)
@@ -69,7 +69,7 @@ fun PermissionPrompts(
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun DefaultPermissionPrompt(prompt: PermissionPrompt, callback: PromptCallback) {
+public fun DefaultPermissionPrompt(prompt: PermissionPrompt, callback: PromptCallback) {
     val context = LocalContext.current
     val positive = PromptDefaults.positive(context, prompt)
     val settings = PromptDefaults.settings(context, prompt)

@@ -1,38 +1,38 @@
 package io.github.vivekkumar9798.permission.model
 
-sealed class PermissionStatus {
-    object Granted : PermissionStatus() {
-        override fun toString() = "Granted"
+public sealed class PermissionStatus {
+    public object Granted : PermissionStatus() {
+        override fun toString(): String = "Granted"
     }
 
-    data class Limited(val reason: LimitedReason?) : PermissionStatus()
+    public data class Limited(val reason: LimitedReason?) : PermissionStatus()
 
-    object NotRequested : PermissionStatus() {
-        override fun toString() = "NotRequested"
+    public object NotRequested : PermissionStatus() {
+        override fun toString(): String = "NotRequested"
     }
 
-    data class Denied(val shouldShowRationale: Boolean) : PermissionStatus()
+    public data class Denied(val shouldShowRationale: Boolean) : PermissionStatus()
 
-    object PermanentlyDenied : PermissionStatus() {
-        override fun toString() = "PermanentlyDenied"
+    public object PermanentlyDenied : PermissionStatus() {
+        override fun toString(): String = "PermanentlyDenied"
     }
 
-    object SettingsRequired : PermissionStatus() {
-        override fun toString() = "SettingsRequired"
+    public object SettingsRequired : PermissionStatus() {
+        override fun toString(): String = "SettingsRequired"
     }
 
-    data class Unavailable(val reason: UnavailableReason) : PermissionStatus()
+    public data class Unavailable(val reason: UnavailableReason) : PermissionStatus()
 
-    val isGranted: Boolean get() = this === Granted
+    public val isGranted: Boolean get() = this === Granted
 
-    val isUsable: Boolean get() = this === Granted || this is Limited
+    public val isUsable: Boolean get() = this === Granted || this is Limited
 
-    val requiresSettings: Boolean get() = this === PermanentlyDenied || this === SettingsRequired
+    public val requiresSettings: Boolean get() = this === PermanentlyDenied || this === SettingsRequired
 
-    val canRequest: Boolean get() = this === NotRequested || this is Denied || this is Limited
+    public val canRequest: Boolean get() = this === NotRequested || this is Denied || this is Limited
 }
 
-enum class UnavailableReason {
+public enum class UnavailableReason {
     NOT_DECLARED,
 
     NOT_SUPPORTED,

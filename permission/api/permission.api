@@ -1,0 +1,855 @@
+public abstract interface class io/github/vivekkumar9798/permission/PermissionLogger {
+	public static final field Companion Lio/github/vivekkumar9798/permission/PermissionLogger$Companion;
+	public abstract fun log (Ljava/lang/String;)V
+}
+
+public final class io/github/vivekkumar9798/permission/PermissionLogger$Companion {
+	public final fun getLOGCAT ()Lio/github/vivekkumar9798/permission/PermissionLogger;
+	public final fun getNONE ()Lio/github/vivekkumar9798/permission/PermissionLogger;
+}
+
+public final class io/github/vivekkumar9798/permission/VRPermission {
+	public static final field INSTANCE Lio/github/vivekkumar9798/permission/VRPermission;
+	public static final fun apiLevel (Landroid/content/Context;)Lio/github/vivekkumar9798/permission/model/ApiLevel;
+	public static final fun appSettingsIntent (Landroid/content/Context;)Landroid/content/Intent;
+	public static final fun checkPermission (Landroid/content/Context;Lio/github/vivekkumar9798/permission/model/Permission;)Z
+	public static final fun checkPermissions (Landroid/content/Context;[Lio/github/vivekkumar9798/permission/model/Permission;)Z
+	public static final fun getDefaultUi ()Lio/github/vivekkumar9798/permission/ui/PermissionUi;
+	public static final fun getDeniedPermissions (Landroid/content/Context;Ljava/util/List;)Ljava/util/List;
+	public static final fun getLogger ()Lio/github/vivekkumar9798/permission/PermissionLogger;
+	public static final fun getPermissionStatus (Landroid/content/Context;Lio/github/vivekkumar9798/permission/model/Permission;)Lio/github/vivekkumar9798/permission/model/PermissionStatus;
+	public static final fun getPermissionStatuses (Landroid/content/Context;Ljava/util/List;)Ljava/util/Map;
+	public static final fun manager (Landroidx/fragment/app/Fragment;)Lio/github/vivekkumar9798/permission/core/PermissionManager;
+	public static final fun manager (Landroidx/fragment/app/FragmentActivity;)Lio/github/vivekkumar9798/permission/core/PermissionManager;
+	public static final fun manifestPermissions (Landroid/content/Context;Lio/github/vivekkumar9798/permission/model/Permission;)Ljava/util/List;
+	public static final fun observePermissionChanges (Landroid/content/Context;Landroidx/lifecycle/LifecycleOwner;Ljava/util/List;)Lkotlinx/coroutines/flow/Flow;
+	public static final fun openAppSettings (Landroid/content/Context;)Z
+	public static final fun openSettings (Landroid/content/Context;Lio/github/vivekkumar9798/permission/model/Permission;)Z
+	public static final fun resetHistory (Landroid/content/Context;)V
+	public static final fun setDefaultUi (Lio/github/vivekkumar9798/permission/ui/PermissionUi;)V
+	public static final fun setLogger (Lio/github/vivekkumar9798/permission/PermissionLogger;)V
+	public static final fun settingsIntents (Landroid/content/Context;Lio/github/vivekkumar9798/permission/model/Permission;)Ljava/util/List;
+	public static final fun shouldShowRationale (Landroid/app/Activity;Lio/github/vivekkumar9798/permission/model/Permission;)Z
+	public static final fun with (Landroid/content/Context;)Lio/github/vivekkumar9798/permission/builder/PermissionBuilder;
+	public static final fun with (Landroidx/fragment/app/Fragment;)Lio/github/vivekkumar9798/permission/builder/PermissionBuilder;
+	public static final fun with (Landroidx/fragment/app/FragmentActivity;)Lio/github/vivekkumar9798/permission/builder/PermissionBuilder;
+}
+
+public final class io/github/vivekkumar9798/permission/builder/PermissionBuilder {
+	public final fun await (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun buildRequest ()Lio/github/vivekkumar9798/permission/model/PermissionRequest;
+	public final fun check ()V
+	public final fun check (Lkotlin/jvm/functions/Function1;)Lio/github/vivekkumar9798/permission/core/PermissionRequestHandle;
+	public final fun setDeniedCloseButtonText (I)Lio/github/vivekkumar9798/permission/builder/PermissionBuilder;
+	public final fun setDeniedCloseButtonText (Ljava/lang/CharSequence;)Lio/github/vivekkumar9798/permission/builder/PermissionBuilder;
+	public final fun setDeniedMessage (I)Lio/github/vivekkumar9798/permission/builder/PermissionBuilder;
+	public final fun setDeniedMessage (Ljava/lang/CharSequence;)Lio/github/vivekkumar9798/permission/builder/PermissionBuilder;
+	public final fun setDeniedTitle (I)Lio/github/vivekkumar9798/permission/builder/PermissionBuilder;
+	public final fun setDeniedTitle (Ljava/lang/CharSequence;)Lio/github/vivekkumar9798/permission/builder/PermissionBuilder;
+	public final fun setGotoSettingButton (Z)Lio/github/vivekkumar9798/permission/builder/PermissionBuilder;
+	public final fun setGotoSettingButtonText (I)Lio/github/vivekkumar9798/permission/builder/PermissionBuilder;
+	public final fun setGotoSettingButtonText (Ljava/lang/CharSequence;)Lio/github/vivekkumar9798/permission/builder/PermissionBuilder;
+	public final fun setPermissionListener (Lio/github/vivekkumar9798/permission/builder/PermissionListener;)Lio/github/vivekkumar9798/permission/builder/PermissionBuilder;
+	public final fun setPermissions (Ljava/util/List;)Lio/github/vivekkumar9798/permission/builder/PermissionBuilder;
+	public final fun setPermissions ([Lio/github/vivekkumar9798/permission/model/Permission;)Lio/github/vivekkumar9798/permission/builder/PermissionBuilder;
+	public final fun setPermissions ([Ljava/lang/String;)Lio/github/vivekkumar9798/permission/builder/PermissionBuilder;
+	public final fun setRationaleConfirmText (I)Lio/github/vivekkumar9798/permission/builder/PermissionBuilder;
+	public final fun setRationaleConfirmText (Ljava/lang/CharSequence;)Lio/github/vivekkumar9798/permission/builder/PermissionBuilder;
+	public final fun setRationaleMessage (I)Lio/github/vivekkumar9798/permission/builder/PermissionBuilder;
+	public final fun setRationaleMessage (Ljava/lang/CharSequence;)Lio/github/vivekkumar9798/permission/builder/PermissionBuilder;
+	public final fun setRationalePolicy (Lio/github/vivekkumar9798/permission/model/RationalePolicy;)Lio/github/vivekkumar9798/permission/builder/PermissionBuilder;
+	public final fun setRationaleTitle (I)Lio/github/vivekkumar9798/permission/builder/PermissionBuilder;
+	public final fun setRationaleTitle (Ljava/lang/CharSequence;)Lio/github/vivekkumar9798/permission/builder/PermissionBuilder;
+	public final fun setScreenOrientation (I)Lio/github/vivekkumar9798/permission/builder/PermissionBuilder;
+	public final fun setSequential (Z)Lio/github/vivekkumar9798/permission/builder/PermissionBuilder;
+	public final fun setTag (Ljava/lang/String;)Lio/github/vivekkumar9798/permission/builder/PermissionBuilder;
+	public final fun setUi (Lio/github/vivekkumar9798/permission/ui/PermissionUi;)Lio/github/vivekkumar9798/permission/builder/PermissionBuilder;
+}
+
+public abstract interface class io/github/vivekkumar9798/permission/builder/PermissionListener {
+	public abstract fun onPermissionDenied (Ljava/util/List;)V
+	public abstract fun onPermissionGranted ()V
+}
+
+public final class io/github/vivekkumar9798/permission/core/PermissionFlowController {
+	public static final field KEY_DRAINING Ljava/lang/String;
+	public static final field KEY_OUTSTANDING Ljava/lang/String;
+	public static final field KEY_OUTSTANDING_ID Ljava/lang/String;
+	public static final field KEY_SNAPSHOT Ljava/lang/String;
+	public fun <init> (Landroid/content/Context;Lkotlin/jvm/functions/Function0;Lio/github/vivekkumar9798/permission/core/PermissionFlowController$Host;)V
+	public final fun cancel ()Lio/github/vivekkumar9798/permission/model/PermissionResult;
+	public final fun dispose ()V
+	public final fun getCurrentRequest ()Lio/github/vivekkumar9798/permission/model/PermissionRequest;
+	public final fun isActive ()Z
+	public final fun isBusy ()Z
+	public final fun onRuntimeResult (Ljava/util/Map;)V
+	public final fun onSettingsReturned ()V
+	public final fun restoreState (Landroid/os/Bundle;)V
+	public final fun resume ()V
+	public final fun saveState ()Landroid/os/Bundle;
+	public final fun start (Lio/github/vivekkumar9798/permission/model/PermissionRequest;)V
+	public final fun status (Lio/github/vivekkumar9798/permission/model/Permission;)Lio/github/vivekkumar9798/permission/model/PermissionStatus;
+}
+
+public abstract interface class io/github/vivekkumar9798/permission/core/PermissionFlowController$Host {
+	public abstract fun dismissPrompt ()V
+	public abstract fun launchRuntime ([Ljava/lang/String;)V
+	public abstract fun launchSettings (Landroid/content/Intent;)V
+	public abstract fun onFinished (Lio/github/vivekkumar9798/permission/model/PermissionResult;)V
+	public abstract fun onIdle ()V
+	public abstract fun onStateChanged ()V
+	public abstract fun showPrompt (Lio/github/vivekkumar9798/permission/ui/PermissionPrompt;Lio/github/vivekkumar9798/permission/ui/PromptCallback;)V
+}
+
+public final class io/github/vivekkumar9798/permission/core/PermissionFlowController$Host$DefaultImpls {
+	public static fun onIdle (Lio/github/vivekkumar9798/permission/core/PermissionFlowController$Host;)V
+	public static fun onStateChanged (Lio/github/vivekkumar9798/permission/core/PermissionFlowController$Host;)V
+}
+
+public final class io/github/vivekkumar9798/permission/core/PermissionManager {
+	public static final field Companion Lio/github/vivekkumar9798/permission/core/PermissionManager$Companion;
+	public synthetic fun <init> (Landroidx/fragment/app/FragmentActivity;Landroidx/fragment/app/Fragment;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun await (Lio/github/vivekkumar9798/permission/model/PermissionRequest;Lio/github/vivekkumar9798/permission/ui/PermissionUi;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun await$default (Lio/github/vivekkumar9798/permission/core/PermissionManager;Lio/github/vivekkumar9798/permission/model/PermissionRequest;Lio/github/vivekkumar9798/permission/ui/PermissionUi;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public final fun awaitPermission (Lio/github/vivekkumar9798/permission/model/Permission;Lio/github/vivekkumar9798/permission/model/PermissionOptions;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun awaitPermission$default (Lio/github/vivekkumar9798/permission/core/PermissionManager;Lio/github/vivekkumar9798/permission/model/Permission;Lio/github/vivekkumar9798/permission/model/PermissionOptions;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public final fun awaitPermissions (Ljava/util/List;Lio/github/vivekkumar9798/permission/model/PermissionOptions;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun awaitPermissions$default (Lio/github/vivekkumar9798/permission/core/PermissionManager;Ljava/util/List;Lio/github/vivekkumar9798/permission/model/PermissionOptions;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public final fun checkPermission (Lio/github/vivekkumar9798/permission/model/Permission;)Z
+	public final fun checkPermissions (Ljava/util/List;)Z
+	public static final fun from (Landroidx/fragment/app/Fragment;)Lio/github/vivekkumar9798/permission/core/PermissionManager;
+	public static final fun from (Landroidx/fragment/app/FragmentActivity;)Lio/github/vivekkumar9798/permission/core/PermissionManager;
+	public final fun getPermissionStatus (Lio/github/vivekkumar9798/permission/model/Permission;)Lio/github/vivekkumar9798/permission/model/PermissionStatus;
+	public final fun getPermissionStatuses (Ljava/util/List;)Ljava/util/Map;
+	public final fun getUi ()Lio/github/vivekkumar9798/permission/ui/PermissionUi;
+	public final fun observePermission (Lio/github/vivekkumar9798/permission/model/Permission;)Lkotlinx/coroutines/flow/Flow;
+	public final fun observePermissionChanges (Ljava/util/List;)Lkotlinx/coroutines/flow/Flow;
+	public final fun observePermissionChanges ([Lio/github/vivekkumar9798/permission/model/Permission;)Lkotlinx/coroutines/flow/Flow;
+	public final fun openAppSettings ()Z
+	public final fun openSettings (Lio/github/vivekkumar9798/permission/model/Permission;)Z
+	public final fun request (Lio/github/vivekkumar9798/permission/model/PermissionRequest;Lio/github/vivekkumar9798/permission/ui/PermissionUi;Lkotlin/jvm/functions/Function1;)Lio/github/vivekkumar9798/permission/core/PermissionRequestHandle;
+	public static synthetic fun request$default (Lio/github/vivekkumar9798/permission/core/PermissionManager;Lio/github/vivekkumar9798/permission/model/PermissionRequest;Lio/github/vivekkumar9798/permission/ui/PermissionUi;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Lio/github/vivekkumar9798/permission/core/PermissionRequestHandle;
+	public final fun requestMultiplePermissions (Ljava/util/List;Lio/github/vivekkumar9798/permission/model/PermissionOptions;Ljava/lang/String;Lkotlin/jvm/functions/Function1;)Lio/github/vivekkumar9798/permission/core/PermissionRequestHandle;
+	public final fun requestMultiplePermissions (Ljava/util/List;Lio/github/vivekkumar9798/permission/model/PermissionOptions;Lkotlin/jvm/functions/Function1;)Lio/github/vivekkumar9798/permission/core/PermissionRequestHandle;
+	public final fun requestMultiplePermissions (Ljava/util/List;Lkotlin/jvm/functions/Function1;)Lio/github/vivekkumar9798/permission/core/PermissionRequestHandle;
+	public static synthetic fun requestMultiplePermissions$default (Lio/github/vivekkumar9798/permission/core/PermissionManager;Ljava/util/List;Lio/github/vivekkumar9798/permission/model/PermissionOptions;Ljava/lang/String;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Lio/github/vivekkumar9798/permission/core/PermissionRequestHandle;
+	public final fun requestPermission (Lio/github/vivekkumar9798/permission/model/Permission;Lio/github/vivekkumar9798/permission/model/PermissionOptions;Ljava/lang/String;Lkotlin/jvm/functions/Function1;)Lio/github/vivekkumar9798/permission/core/PermissionRequestHandle;
+	public final fun requestPermission (Lio/github/vivekkumar9798/permission/model/Permission;Lio/github/vivekkumar9798/permission/model/PermissionOptions;Lkotlin/jvm/functions/Function1;)Lio/github/vivekkumar9798/permission/core/PermissionRequestHandle;
+	public final fun requestPermission (Lio/github/vivekkumar9798/permission/model/Permission;Lkotlin/jvm/functions/Function1;)Lio/github/vivekkumar9798/permission/core/PermissionRequestHandle;
+	public static synthetic fun requestPermission$default (Lio/github/vivekkumar9798/permission/core/PermissionManager;Lio/github/vivekkumar9798/permission/model/Permission;Lio/github/vivekkumar9798/permission/model/PermissionOptions;Ljava/lang/String;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Lio/github/vivekkumar9798/permission/core/PermissionRequestHandle;
+	public final fun setResultListener (Lkotlin/jvm/functions/Function1;)V
+	public final fun setUi (Lio/github/vivekkumar9798/permission/ui/PermissionUi;)V
+	public final fun shouldShowRationale (Lio/github/vivekkumar9798/permission/model/Permission;)Z
+}
+
+public final class io/github/vivekkumar9798/permission/core/PermissionManager$Companion {
+	public final fun from (Landroidx/fragment/app/Fragment;)Lio/github/vivekkumar9798/permission/core/PermissionManager;
+	public final fun from (Landroidx/fragment/app/FragmentActivity;)Lio/github/vivekkumar9798/permission/core/PermissionManager;
+}
+
+public final class io/github/vivekkumar9798/permission/core/PermissionManagerKt {
+	public static final fun permissionManager (Landroidx/fragment/app/Fragment;)Lio/github/vivekkumar9798/permission/core/PermissionManager;
+	public static final fun permissionManager (Landroidx/fragment/app/FragmentActivity;)Lio/github/vivekkumar9798/permission/core/PermissionManager;
+}
+
+public abstract interface class io/github/vivekkumar9798/permission/core/PermissionRequestHandle {
+	public abstract fun cancel ()V
+}
+
+public final class io/github/vivekkumar9798/permission/host/PermissionHostFragment : androidx/fragment/app/Fragment, io/github/vivekkumar9798/permission/core/PermissionFlowController$Host {
+	public static final field TAG Ljava/lang/String;
+	public fun <init> ()V
+	public fun dismissPrompt ()V
+	public fun launchRuntime ([Ljava/lang/String;)V
+	public fun launchSettings (Landroid/content/Intent;)V
+	public fun onCreate (Landroid/os/Bundle;)V
+	public fun onDestroy ()V
+	public fun onFinished (Lio/github/vivekkumar9798/permission/model/PermissionResult;)V
+	public fun onIdle ()V
+	public fun onSaveInstanceState (Landroid/os/Bundle;)V
+	public fun onStart ()V
+	public fun onStateChanged ()V
+	public fun showPrompt (Lio/github/vivekkumar9798/permission/ui/PermissionPrompt;Lio/github/vivekkumar9798/permission/ui/PromptCallback;)V
+}
+
+public final class io/github/vivekkumar9798/permission/model/ApiLevel {
+	public static final field API_37 I
+	public static final field BAKLAVA I
+	public static final field Companion Lio/github/vivekkumar9798/permission/model/ApiLevel$Companion;
+	public static final field M I
+	public static final field O I
+	public static final field P I
+	public static final field Q I
+	public static final field R I
+	public static final field S I
+	public static final field TIRAMISU I
+	public static final field UPSIDE_DOWN_CAKE I
+	public static final field VANILLA_ICE_CREAM I
+	public fun <init> (II)V
+	public final fun atLeast (I)Z
+	public final fun component1 ()I
+	public final fun component2 ()I
+	public final fun copy (II)Lio/github/vivekkumar9798/permission/model/ApiLevel;
+	public static synthetic fun copy$default (Lio/github/vivekkumar9798/permission/model/ApiLevel;IIILjava/lang/Object;)Lio/github/vivekkumar9798/permission/model/ApiLevel;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDevice ()I
+	public final fun getEffective ()I
+	public final fun getTarget ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/vivekkumar9798/permission/model/ApiLevel$Companion {
+}
+
+public final class io/github/vivekkumar9798/permission/model/LimitedReason : java/lang/Enum {
+	public static final field APPROXIMATE_LOCATION Lio/github/vivekkumar9798/permission/model/LimitedReason;
+	public static final field SELECTED_MEDIA Lio/github/vivekkumar9798/permission/model/LimitedReason;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/vivekkumar9798/permission/model/LimitedReason;
+	public static fun values ()[Lio/github/vivekkumar9798/permission/model/LimitedReason;
+}
+
+public abstract class io/github/vivekkumar9798/permission/model/Permission {
+	public static final field Companion Lio/github/vivekkumar9798/permission/model/Permission$Companion;
+	public static final field HEALTH_READ_HEART_RATE Ljava/lang/String;
+	public static final field HEALTH_READ_IN_BACKGROUND Ljava/lang/String;
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Lio/github/vivekkumar9798/permission/model/PlayPolicy;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public static final fun accessibilityService (Ljava/lang/String;)Lio/github/vivekkumar9798/permission/model/Permission$Special;
+	public fun equals (Ljava/lang/Object;)Z
+	public static final fun fromId (Ljava/lang/String;)Lio/github/vivekkumar9798/permission/model/Permission;
+	public static final fun fromManifest (Ljava/lang/String;)Lio/github/vivekkumar9798/permission/model/Permission;
+	public static final fun getAll ()Ljava/util/List;
+	public final fun getId ()Ljava/lang/String;
+	public final fun getLabel ()Ljava/lang/String;
+	public final fun getPlayPolicy ()Lio/github/vivekkumar9798/permission/model/PlayPolicy;
+	public fun hashCode ()I
+	public final fun label (Landroid/content/Context;)Ljava/lang/String;
+	public static final fun notificationListener (Ljava/lang/String;)Lio/github/vivekkumar9798/permission/model/Permission$Special;
+	public static final fun runtime (Ljava/lang/String;)Lio/github/vivekkumar9798/permission/model/Permission$Runtime;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/vivekkumar9798/permission/model/Permission$Companion {
+	public final fun accessibilityService (Ljava/lang/String;)Lio/github/vivekkumar9798/permission/model/Permission$Special;
+	public static synthetic fun accessibilityService$default (Lio/github/vivekkumar9798/permission/model/Permission$Companion;Ljava/lang/String;ILjava/lang/Object;)Lio/github/vivekkumar9798/permission/model/Permission$Special;
+	public final fun fromId (Ljava/lang/String;)Lio/github/vivekkumar9798/permission/model/Permission;
+	public final fun fromManifest (Ljava/lang/String;)Lio/github/vivekkumar9798/permission/model/Permission;
+	public final fun getACTIVITY_RECOGNITION ()Lio/github/vivekkumar9798/permission/model/Permission$Runtime;
+	public final fun getANSWER_PHONE_CALLS ()Lio/github/vivekkumar9798/permission/model/Permission$Runtime;
+	public final fun getAll ()Ljava/util/List;
+	public final fun getBLUETOOTH_ADVERTISE ()Lio/github/vivekkumar9798/permission/model/Permission$Runtime;
+	public final fun getBLUETOOTH_CONNECT ()Lio/github/vivekkumar9798/permission/model/Permission$Runtime;
+	public final fun getBLUETOOTH_SCAN ()Lio/github/vivekkumar9798/permission/model/Permission$Runtime;
+	public final fun getBODY_SENSORS ()Lio/github/vivekkumar9798/permission/model/Permission$Runtime;
+	public final fun getBODY_SENSORS_BACKGROUND ()Lio/github/vivekkumar9798/permission/model/Permission$Runtime;
+	public final fun getCALENDAR_READ ()Lio/github/vivekkumar9798/permission/model/Permission$Runtime;
+	public final fun getCALENDAR_WRITE ()Lio/github/vivekkumar9798/permission/model/Permission$Runtime;
+	public final fun getCALL_LOG_READ ()Lio/github/vivekkumar9798/permission/model/Permission$Runtime;
+	public final fun getCALL_LOG_WRITE ()Lio/github/vivekkumar9798/permission/model/Permission$Runtime;
+	public final fun getCALL_PHONE ()Lio/github/vivekkumar9798/permission/model/Permission$Runtime;
+	public final fun getCAMERA ()Lio/github/vivekkumar9798/permission/model/Permission$Runtime;
+	public final fun getCONTACTS_READ ()Lio/github/vivekkumar9798/permission/model/Permission$Runtime;
+	public final fun getCONTACTS_WRITE ()Lio/github/vivekkumar9798/permission/model/Permission$Runtime;
+	public final fun getEXACT_ALARM ()Lio/github/vivekkumar9798/permission/model/Permission$Special;
+	public final fun getFULL_SCREEN_INTENT ()Lio/github/vivekkumar9798/permission/model/Permission$Special;
+	public final fun getGET_ACCOUNTS ()Lio/github/vivekkumar9798/permission/model/Permission$Runtime;
+	public final fun getGROUP_BLUETOOTH ()Ljava/util/List;
+	public final fun getGROUP_CALENDAR ()Ljava/util/List;
+	public final fun getGROUP_CAMERA_AND_MIC ()Ljava/util/List;
+	public final fun getGROUP_CONTACTS ()Ljava/util/List;
+	public final fun getGROUP_NEARBY_DEVICES ()Ljava/util/List;
+	public final fun getIGNORE_BATTERY_OPTIMIZATIONS ()Lio/github/vivekkumar9798/permission/model/Permission$Special;
+	public final fun getINSTALL_PACKAGES ()Lio/github/vivekkumar9798/permission/model/Permission$Special;
+	public final fun getLOCAL_NETWORK ()Lio/github/vivekkumar9798/permission/model/Permission$Runtime;
+	public final fun getLOCATION_BACKGROUND ()Lio/github/vivekkumar9798/permission/model/Permission$Runtime;
+	public final fun getLOCATION_COARSE ()Lio/github/vivekkumar9798/permission/model/Permission$Runtime;
+	public final fun getLOCATION_FINE ()Lio/github/vivekkumar9798/permission/model/Permission$Runtime;
+	public final fun getMANAGE_ALL_FILES ()Lio/github/vivekkumar9798/permission/model/Permission$Special;
+	public final fun getMEDIA_LOCATION ()Lio/github/vivekkumar9798/permission/model/Permission$Runtime;
+	public final fun getMICROPHONE ()Lio/github/vivekkumar9798/permission/model/Permission$Runtime;
+	public final fun getMMS_RECEIVE ()Lio/github/vivekkumar9798/permission/model/Permission$Runtime;
+	public final fun getNEARBY_WIFI_DEVICES ()Lio/github/vivekkumar9798/permission/model/Permission$Runtime;
+	public final fun getNOTIFICATIONS ()Lio/github/vivekkumar9798/permission/model/Permission$Runtime;
+	public final fun getNOTIFICATION_POLICY ()Lio/github/vivekkumar9798/permission/model/Permission$Special;
+	public final fun getOVERLAY ()Lio/github/vivekkumar9798/permission/model/Permission$Special;
+	public final fun getPHONE_NUMBERS ()Lio/github/vivekkumar9798/permission/model/Permission$Runtime;
+	public final fun getPHONE_STATE ()Lio/github/vivekkumar9798/permission/model/Permission$Runtime;
+	public final fun getRANGING ()Lio/github/vivekkumar9798/permission/model/Permission$Runtime;
+	public final fun getREAD_MEDIA_AUDIO ()Lio/github/vivekkumar9798/permission/model/Permission$Runtime;
+	public final fun getREAD_MEDIA_IMAGES ()Lio/github/vivekkumar9798/permission/model/Permission$Runtime;
+	public final fun getREAD_MEDIA_VIDEO ()Lio/github/vivekkumar9798/permission/model/Permission$Runtime;
+	public final fun getREAD_MEDIA_VISUAL ()Lio/github/vivekkumar9798/permission/model/Permission$Runtime;
+	public final fun getSMS_READ ()Lio/github/vivekkumar9798/permission/model/Permission$Runtime;
+	public final fun getSMS_RECEIVE ()Lio/github/vivekkumar9798/permission/model/Permission$Runtime;
+	public final fun getSMS_SEND ()Lio/github/vivekkumar9798/permission/model/Permission$Runtime;
+	public final fun getSTORAGE_READ ()Lio/github/vivekkumar9798/permission/model/Permission$Runtime;
+	public final fun getSTORAGE_WRITE ()Lio/github/vivekkumar9798/permission/model/Permission$Runtime;
+	public final fun getUSAGE_STATS ()Lio/github/vivekkumar9798/permission/model/Permission$Special;
+	public final fun getUWB_RANGING ()Lio/github/vivekkumar9798/permission/model/Permission$Runtime;
+	public final fun getWRITE_SETTINGS ()Lio/github/vivekkumar9798/permission/model/Permission$Special;
+	public final fun notificationListener (Ljava/lang/String;)Lio/github/vivekkumar9798/permission/model/Permission$Special;
+	public static synthetic fun notificationListener$default (Lio/github/vivekkumar9798/permission/model/Permission$Companion;Ljava/lang/String;ILjava/lang/Object;)Lio/github/vivekkumar9798/permission/model/Permission$Special;
+	public final fun runtime (Ljava/lang/String;)Lio/github/vivekkumar9798/permission/model/Permission$Runtime;
+}
+
+public final class io/github/vivekkumar9798/permission/model/Permission$LegacyCheck : java/lang/Enum {
+	public static final field NOTIFICATIONS_ENABLED Lio/github/vivekkumar9798/permission/model/Permission$LegacyCheck;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/vivekkumar9798/permission/model/Permission$LegacyCheck;
+	public static fun values ()[Lio/github/vivekkumar9798/permission/model/Permission$LegacyCheck;
+}
+
+public final class io/github/vivekkumar9798/permission/model/Permission$Resolution {
+	public static final field Companion Lio/github/vivekkumar9798/permission/model/Permission$Resolution$Companion;
+	public fun <init> (Ljava/util/List;Ljava/util/List;Ljava/util/List;Lio/github/vivekkumar9798/permission/model/LimitedReason;Lio/github/vivekkumar9798/permission/model/Permission$LegacyCheck;Z)V
+	public synthetic fun <init> (Ljava/util/List;Ljava/util/List;Ljava/util/List;Lio/github/vivekkumar9798/permission/model/LimitedReason;Lio/github/vivekkumar9798/permission/model/Permission$LegacyCheck;ZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/util/List;
+	public final fun component2 ()Ljava/util/List;
+	public final fun component3 ()Ljava/util/List;
+	public final fun component4 ()Lio/github/vivekkumar9798/permission/model/LimitedReason;
+	public final fun component5 ()Lio/github/vivekkumar9798/permission/model/Permission$LegacyCheck;
+	public final fun component6 ()Z
+	public final fun copy (Ljava/util/List;Ljava/util/List;Ljava/util/List;Lio/github/vivekkumar9798/permission/model/LimitedReason;Lio/github/vivekkumar9798/permission/model/Permission$LegacyCheck;Z)Lio/github/vivekkumar9798/permission/model/Permission$Resolution;
+	public static synthetic fun copy$default (Lio/github/vivekkumar9798/permission/model/Permission$Resolution;Ljava/util/List;Ljava/util/List;Ljava/util/List;Lio/github/vivekkumar9798/permission/model/LimitedReason;Lio/github/vivekkumar9798/permission/model/Permission$LegacyCheck;ZILjava/lang/Object;)Lio/github/vivekkumar9798/permission/model/Permission$Resolution;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAll ()Ljava/util/List;
+	public final fun getLegacyCheck ()Lio/github/vivekkumar9798/permission/model/Permission$LegacyCheck;
+	public final fun getLimitedReason ()Lio/github/vivekkumar9798/permission/model/LimitedReason;
+	public final fun getOptional ()Ljava/util/List;
+	public final fun getPartial ()Ljava/util/List;
+	public final fun getRequired ()Ljava/util/List;
+	public final fun getUnsupported ()Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/vivekkumar9798/permission/model/Permission$Resolution$Companion {
+	public final fun getNOT_NEEDED ()Lio/github/vivekkumar9798/permission/model/Permission$Resolution;
+	public final fun getUNSUPPORTED ()Lio/github/vivekkumar9798/permission/model/Permission$Resolution;
+	public final fun of ([Ljava/lang/String;)Lio/github/vivekkumar9798/permission/model/Permission$Resolution;
+}
+
+public final class io/github/vivekkumar9798/permission/model/Permission$Runtime : io/github/vivekkumar9798/permission/model/Permission {
+	public final fun getPrerequisite ()Lio/github/vivekkumar9798/permission/model/Permission$Runtime;
+	public final fun isBackground ()Z
+	public final fun resolve (Lio/github/vivekkumar9798/permission/model/ApiLevel;)Lio/github/vivekkumar9798/permission/model/Permission$Resolution;
+}
+
+public final class io/github/vivekkumar9798/permission/model/Permission$Special : io/github/vivekkumar9798/permission/model/Permission {
+	public final fun getComponent ()Ljava/lang/String;
+	public final fun getKind ()Lio/github/vivekkumar9798/permission/model/SpecialKind;
+	public final fun getRequiredDeclarations ()Ljava/util/List;
+}
+
+public final class io/github/vivekkumar9798/permission/model/PermissionOptions {
+	public static final field Companion Lio/github/vivekkumar9798/permission/model/PermissionOptions$Companion;
+	public fun <init> ()V
+	public fun <init> (Lio/github/vivekkumar9798/permission/model/PermissionTexts;Lio/github/vivekkumar9798/permission/model/PermissionTexts;Lio/github/vivekkumar9798/permission/model/PermissionTexts;Lio/github/vivekkumar9798/permission/model/PermissionTexts;Lio/github/vivekkumar9798/permission/model/RationalePolicy;ZIZ)V
+	public synthetic fun <init> (Lio/github/vivekkumar9798/permission/model/PermissionTexts;Lio/github/vivekkumar9798/permission/model/PermissionTexts;Lio/github/vivekkumar9798/permission/model/PermissionTexts;Lio/github/vivekkumar9798/permission/model/PermissionTexts;Lio/github/vivekkumar9798/permission/model/RationalePolicy;ZIZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lio/github/vivekkumar9798/permission/model/PermissionTexts;
+	public final fun component2 ()Lio/github/vivekkumar9798/permission/model/PermissionTexts;
+	public final fun component3 ()Lio/github/vivekkumar9798/permission/model/PermissionTexts;
+	public final fun component4 ()Lio/github/vivekkumar9798/permission/model/PermissionTexts;
+	public final fun component5 ()Lio/github/vivekkumar9798/permission/model/RationalePolicy;
+	public final fun component6 ()Z
+	public final fun component7 ()I
+	public final fun component8 ()Z
+	public final fun copy (Lio/github/vivekkumar9798/permission/model/PermissionTexts;Lio/github/vivekkumar9798/permission/model/PermissionTexts;Lio/github/vivekkumar9798/permission/model/PermissionTexts;Lio/github/vivekkumar9798/permission/model/PermissionTexts;Lio/github/vivekkumar9798/permission/model/RationalePolicy;ZIZ)Lio/github/vivekkumar9798/permission/model/PermissionOptions;
+	public static synthetic fun copy$default (Lio/github/vivekkumar9798/permission/model/PermissionOptions;Lio/github/vivekkumar9798/permission/model/PermissionTexts;Lio/github/vivekkumar9798/permission/model/PermissionTexts;Lio/github/vivekkumar9798/permission/model/PermissionTexts;Lio/github/vivekkumar9798/permission/model/PermissionTexts;Lio/github/vivekkumar9798/permission/model/RationalePolicy;ZIZILjava/lang/Object;)Lio/github/vivekkumar9798/permission/model/PermissionOptions;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDenied ()Lio/github/vivekkumar9798/permission/model/PermissionTexts;
+	public final fun getMaxRetries ()I
+	public final fun getPermanentlyDenied ()Lio/github/vivekkumar9798/permission/model/PermissionTexts;
+	public final fun getRationale ()Lio/github/vivekkumar9798/permission/model/PermissionTexts;
+	public final fun getRationalePolicy ()Lio/github/vivekkumar9798/permission/model/RationalePolicy;
+	public final fun getSequential ()Z
+	public final fun getSettingsRationale ()Lio/github/vivekkumar9798/permission/model/PermissionTexts;
+	public final fun getShowSettingsButton ()Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/vivekkumar9798/permission/model/PermissionOptions$Companion {
+	public final fun getDEFAULT ()Lio/github/vivekkumar9798/permission/model/PermissionOptions;
+	public final fun getWITH_DEFAULT_PROMPTS ()Lio/github/vivekkumar9798/permission/model/PermissionOptions;
+}
+
+public final class io/github/vivekkumar9798/permission/model/PermissionRequest {
+	public fun <init> (Ljava/util/List;Lio/github/vivekkumar9798/permission/model/PermissionOptions;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/util/List;Lio/github/vivekkumar9798/permission/model/PermissionOptions;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/util/List;
+	public final fun component2 ()Lio/github/vivekkumar9798/permission/model/PermissionOptions;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun copy (Ljava/util/List;Lio/github/vivekkumar9798/permission/model/PermissionOptions;Ljava/lang/String;)Lio/github/vivekkumar9798/permission/model/PermissionRequest;
+	public static synthetic fun copy$default (Lio/github/vivekkumar9798/permission/model/PermissionRequest;Ljava/util/List;Lio/github/vivekkumar9798/permission/model/PermissionOptions;Ljava/lang/String;ILjava/lang/Object;)Lio/github/vivekkumar9798/permission/model/PermissionRequest;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getOptions ()Lio/github/vivekkumar9798/permission/model/PermissionOptions;
+	public final fun getPermissions ()Ljava/util/List;
+	public final fun getTag ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/vivekkumar9798/permission/model/PermissionResult {
+	public fun <init> (Ljava/util/Map;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/util/Map;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun get (Lio/github/vivekkumar9798/permission/model/Permission;)Lio/github/vivekkumar9798/permission/model/PermissionStatus;
+	public final fun getAllGranted ()Z
+	public final fun getAllUsable ()Z
+	public final fun getDenied ()Ljava/util/List;
+	public final fun getGranted ()Ljava/util/List;
+	public final fun getLimited ()Ljava/util/List;
+	public final fun getPermanentlyDenied ()Ljava/util/List;
+	public final fun getPermissions ()Ljava/util/List;
+	public final fun getRequiresSettings ()Ljava/util/List;
+	public final fun getStatuses ()Ljava/util/Map;
+	public final fun getTag ()Ljava/lang/String;
+	public final fun getUnavailable ()Ljava/util/List;
+	public fun hashCode ()I
+	public final fun isGranted (Lio/github/vivekkumar9798/permission/model/Permission;)Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract class io/github/vivekkumar9798/permission/model/PermissionStatus {
+	public final fun getCanRequest ()Z
+	public final fun getRequiresSettings ()Z
+	public final fun isGranted ()Z
+	public final fun isUsable ()Z
+}
+
+public final class io/github/vivekkumar9798/permission/model/PermissionStatus$Denied : io/github/vivekkumar9798/permission/model/PermissionStatus {
+	public fun <init> (Z)V
+	public final fun component1 ()Z
+	public final fun copy (Z)Lio/github/vivekkumar9798/permission/model/PermissionStatus$Denied;
+	public static synthetic fun copy$default (Lio/github/vivekkumar9798/permission/model/PermissionStatus$Denied;ZILjava/lang/Object;)Lio/github/vivekkumar9798/permission/model/PermissionStatus$Denied;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getShouldShowRationale ()Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/vivekkumar9798/permission/model/PermissionStatus$Granted : io/github/vivekkumar9798/permission/model/PermissionStatus {
+	public static final field INSTANCE Lio/github/vivekkumar9798/permission/model/PermissionStatus$Granted;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/vivekkumar9798/permission/model/PermissionStatus$Limited : io/github/vivekkumar9798/permission/model/PermissionStatus {
+	public fun <init> (Lio/github/vivekkumar9798/permission/model/LimitedReason;)V
+	public final fun component1 ()Lio/github/vivekkumar9798/permission/model/LimitedReason;
+	public final fun copy (Lio/github/vivekkumar9798/permission/model/LimitedReason;)Lio/github/vivekkumar9798/permission/model/PermissionStatus$Limited;
+	public static synthetic fun copy$default (Lio/github/vivekkumar9798/permission/model/PermissionStatus$Limited;Lio/github/vivekkumar9798/permission/model/LimitedReason;ILjava/lang/Object;)Lio/github/vivekkumar9798/permission/model/PermissionStatus$Limited;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getReason ()Lio/github/vivekkumar9798/permission/model/LimitedReason;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/vivekkumar9798/permission/model/PermissionStatus$NotRequested : io/github/vivekkumar9798/permission/model/PermissionStatus {
+	public static final field INSTANCE Lio/github/vivekkumar9798/permission/model/PermissionStatus$NotRequested;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/vivekkumar9798/permission/model/PermissionStatus$PermanentlyDenied : io/github/vivekkumar9798/permission/model/PermissionStatus {
+	public static final field INSTANCE Lio/github/vivekkumar9798/permission/model/PermissionStatus$PermanentlyDenied;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/vivekkumar9798/permission/model/PermissionStatus$SettingsRequired : io/github/vivekkumar9798/permission/model/PermissionStatus {
+	public static final field INSTANCE Lio/github/vivekkumar9798/permission/model/PermissionStatus$SettingsRequired;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/vivekkumar9798/permission/model/PermissionStatus$Unavailable : io/github/vivekkumar9798/permission/model/PermissionStatus {
+	public fun <init> (Lio/github/vivekkumar9798/permission/model/UnavailableReason;)V
+	public final fun component1 ()Lio/github/vivekkumar9798/permission/model/UnavailableReason;
+	public final fun copy (Lio/github/vivekkumar9798/permission/model/UnavailableReason;)Lio/github/vivekkumar9798/permission/model/PermissionStatus$Unavailable;
+	public static synthetic fun copy$default (Lio/github/vivekkumar9798/permission/model/PermissionStatus$Unavailable;Lio/github/vivekkumar9798/permission/model/UnavailableReason;ILjava/lang/Object;)Lio/github/vivekkumar9798/permission/model/PermissionStatus$Unavailable;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getReason ()Lio/github/vivekkumar9798/permission/model/UnavailableReason;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/vivekkumar9798/permission/model/PermissionTexts {
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/CharSequence;Ljava/lang/CharSequence;Ljava/lang/CharSequence;Ljava/lang/CharSequence;Ljava/lang/CharSequence;)V
+	public synthetic fun <init> (Ljava/lang/CharSequence;Ljava/lang/CharSequence;Ljava/lang/CharSequence;Ljava/lang/CharSequence;Ljava/lang/CharSequence;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/CharSequence;
+	public final fun component2 ()Ljava/lang/CharSequence;
+	public final fun component3 ()Ljava/lang/CharSequence;
+	public final fun component4 ()Ljava/lang/CharSequence;
+	public final fun component5 ()Ljava/lang/CharSequence;
+	public final fun copy (Ljava/lang/CharSequence;Ljava/lang/CharSequence;Ljava/lang/CharSequence;Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Lio/github/vivekkumar9798/permission/model/PermissionTexts;
+	public static synthetic fun copy$default (Lio/github/vivekkumar9798/permission/model/PermissionTexts;Ljava/lang/CharSequence;Ljava/lang/CharSequence;Ljava/lang/CharSequence;Ljava/lang/CharSequence;Ljava/lang/CharSequence;ILjava/lang/Object;)Lio/github/vivekkumar9798/permission/model/PermissionTexts;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getMessage ()Ljava/lang/CharSequence;
+	public final fun getNegativeButton ()Ljava/lang/CharSequence;
+	public final fun getPositiveButton ()Ljava/lang/CharSequence;
+	public final fun getSettingsButton ()Ljava/lang/CharSequence;
+	public final fun getTitle ()Ljava/lang/CharSequence;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/vivekkumar9798/permission/model/PlayPolicy : java/lang/Enum {
+	public static final field ACCESSIBILITY Lio/github/vivekkumar9798/permission/model/PlayPolicy;
+	public static final field ALL_FILES_ACCESS Lio/github/vivekkumar9798/permission/model/PlayPolicy;
+	public static final field BACKGROUND_LOCATION Lio/github/vivekkumar9798/permission/model/PlayPolicy;
+	public static final field BATTERY_OPTIMIZATION Lio/github/vivekkumar9798/permission/model/PlayPolicy;
+	public static final field EXACT_ALARM Lio/github/vivekkumar9798/permission/model/PlayPolicy;
+	public static final field FULL_SCREEN_INTENT Lio/github/vivekkumar9798/permission/model/PlayPolicy;
+	public static final field HEALTH Lio/github/vivekkumar9798/permission/model/PlayPolicy;
+	public static final field INSTALL_PACKAGES Lio/github/vivekkumar9798/permission/model/PlayPolicy;
+	public static final field LOCAL_NETWORK Lio/github/vivekkumar9798/permission/model/PlayPolicy;
+	public static final field NONE Lio/github/vivekkumar9798/permission/model/PlayPolicy;
+	public static final field PHOTO_VIDEO Lio/github/vivekkumar9798/permission/model/PlayPolicy;
+	public static final field SENSITIVE_ACCESS Lio/github/vivekkumar9798/permission/model/PlayPolicy;
+	public static final field SMS_CALL_LOG Lio/github/vivekkumar9798/permission/model/PlayPolicy;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public final fun getPolicyUrl ()Ljava/lang/String;
+	public final fun getSummary ()Ljava/lang/String;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/vivekkumar9798/permission/model/PlayPolicy;
+	public static fun values ()[Lio/github/vivekkumar9798/permission/model/PlayPolicy;
+}
+
+public final class io/github/vivekkumar9798/permission/model/RationalePolicy : java/lang/Enum {
+	public static final field ALWAYS Lio/github/vivekkumar9798/permission/model/RationalePolicy;
+	public static final field NEVER Lio/github/vivekkumar9798/permission/model/RationalePolicy;
+	public static final field WHEN_SYSTEM_SUGGESTS Lio/github/vivekkumar9798/permission/model/RationalePolicy;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/vivekkumar9798/permission/model/RationalePolicy;
+	public static fun values ()[Lio/github/vivekkumar9798/permission/model/RationalePolicy;
+}
+
+public final class io/github/vivekkumar9798/permission/model/SpecialKind : java/lang/Enum {
+	public static final field ACCESSIBILITY_SERVICE Lio/github/vivekkumar9798/permission/model/SpecialKind;
+	public static final field EXACT_ALARM Lio/github/vivekkumar9798/permission/model/SpecialKind;
+	public static final field FULL_SCREEN_INTENT Lio/github/vivekkumar9798/permission/model/SpecialKind;
+	public static final field IGNORE_BATTERY_OPTIMIZATIONS Lio/github/vivekkumar9798/permission/model/SpecialKind;
+	public static final field INSTALL_PACKAGES Lio/github/vivekkumar9798/permission/model/SpecialKind;
+	public static final field MANAGE_ALL_FILES Lio/github/vivekkumar9798/permission/model/SpecialKind;
+	public static final field NOTIFICATION_LISTENER Lio/github/vivekkumar9798/permission/model/SpecialKind;
+	public static final field NOTIFICATION_POLICY Lio/github/vivekkumar9798/permission/model/SpecialKind;
+	public static final field OVERLAY Lio/github/vivekkumar9798/permission/model/SpecialKind;
+	public static final field USAGE_STATS Lio/github/vivekkumar9798/permission/model/SpecialKind;
+	public static final field WRITE_SETTINGS Lio/github/vivekkumar9798/permission/model/SpecialKind;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/vivekkumar9798/permission/model/SpecialKind;
+	public static fun values ()[Lio/github/vivekkumar9798/permission/model/SpecialKind;
+}
+
+public final class io/github/vivekkumar9798/permission/model/UnavailableReason : java/lang/Enum {
+	public static final field NOT_DECLARED Lio/github/vivekkumar9798/permission/model/UnavailableReason;
+	public static final field NOT_SUPPORTED Lio/github/vivekkumar9798/permission/model/UnavailableReason;
+	public static final field REQUEST_FAILED Lio/github/vivekkumar9798/permission/model/UnavailableReason;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/vivekkumar9798/permission/model/UnavailableReason;
+	public static fun values ()[Lio/github/vivekkumar9798/permission/model/UnavailableReason;
+}
+
+public final class io/github/vivekkumar9798/permission/services/ForegroundServicePermissions {
+	public static final field INSTANCE Lio/github/vivekkumar9798/permission/services/ForegroundServicePermissions;
+	public static final fun canStart (Landroid/content/Context;I)Z
+	public static final fun missingManifestDeclarations (Landroid/content/Context;I)Ljava/util/List;
+	public static final fun missingRuntimePermissions (Landroid/content/Context;I)Ljava/util/List;
+	public static final fun requirementFor (I)Lio/github/vivekkumar9798/permission/services/ForegroundServiceRequirement;
+}
+
+public final class io/github/vivekkumar9798/permission/services/ForegroundServiceRequirement {
+	public fun <init> (ILjava/util/List;Ljava/util/List;)V
+	public final fun component1 ()I
+	public final fun component2 ()Ljava/util/List;
+	public final fun component3 ()Ljava/util/List;
+	public final fun copy (ILjava/util/List;Ljava/util/List;)Lio/github/vivekkumar9798/permission/services/ForegroundServiceRequirement;
+	public static synthetic fun copy$default (Lio/github/vivekkumar9798/permission/services/ForegroundServiceRequirement;ILjava/util/List;Ljava/util/List;ILjava/lang/Object;)Lio/github/vivekkumar9798/permission/services/ForegroundServiceRequirement;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getManifestPermissions ()Ljava/util/List;
+	public final fun getRuntimeAnyOf ()Ljava/util/List;
+	public final fun getType ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/vivekkumar9798/permission/services/LocationServices {
+	public static final field INSTANCE Lio/github/vivekkumar9798/permission/services/LocationServices;
+	public static final fun isEnabled (Landroid/content/Context;)Z
+	public static final fun isProviderEnabled (Landroid/content/Context;Ljava/lang/String;)Z
+	public static final fun observe (Landroid/content/Context;)Lkotlinx/coroutines/flow/Flow;
+	public static final fun openSettings (Landroid/content/Context;)Z
+	public static final fun settingsIntent ()Landroid/content/Intent;
+	public static final fun showEnableDialog (Landroid/app/Activity;Ljava/lang/CharSequence;Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Landroid/app/AlertDialog;
+	public static final fun showEnableDialog (Landroid/app/Activity;Ljava/lang/CharSequence;Ljava/lang/CharSequence;Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Landroid/app/AlertDialog;
+	public static synthetic fun showEnableDialog$default (Landroid/app/Activity;Ljava/lang/CharSequence;Ljava/lang/CharSequence;Ljava/lang/CharSequence;Ljava/lang/CharSequence;ILjava/lang/Object;)Landroid/app/AlertDialog;
+}
+
+public final class io/github/vivekkumar9798/permission/strings/PermissionIds {
+	public static final field ACTIVITY_RECOGNITION Ljava/lang/String;
+	public static final field ANSWER_PHONE_CALLS Ljava/lang/String;
+	public static final field BLUETOOTH_ADVERTISE Ljava/lang/String;
+	public static final field BLUETOOTH_CONNECT Ljava/lang/String;
+	public static final field BLUETOOTH_SCAN Ljava/lang/String;
+	public static final field BODY_SENSORS Ljava/lang/String;
+	public static final field BODY_SENSORS_BACKGROUND Ljava/lang/String;
+	public static final field CALENDAR_READ Ljava/lang/String;
+	public static final field CALENDAR_WRITE Ljava/lang/String;
+	public static final field CALL_LOG_READ Ljava/lang/String;
+	public static final field CALL_LOG_WRITE Ljava/lang/String;
+	public static final field CALL_PHONE Ljava/lang/String;
+	public static final field CAMERA Ljava/lang/String;
+	public static final field CONTACTS_READ Ljava/lang/String;
+	public static final field CONTACTS_WRITE Ljava/lang/String;
+	public static final field CUSTOM_PREFIX Ljava/lang/String;
+	public static final field GET_ACCOUNTS Ljava/lang/String;
+	public static final field INSTANCE Lio/github/vivekkumar9798/permission/strings/PermissionIds;
+	public static final field LOCAL_NETWORK Ljava/lang/String;
+	public static final field LOCATION_BACKGROUND Ljava/lang/String;
+	public static final field LOCATION_COARSE Ljava/lang/String;
+	public static final field LOCATION_FINE Ljava/lang/String;
+	public static final field MEDIA_LOCATION Ljava/lang/String;
+	public static final field MICROPHONE Ljava/lang/String;
+	public static final field MMS_RECEIVE Ljava/lang/String;
+	public static final field NEARBY_WIFI_DEVICES Ljava/lang/String;
+	public static final field NOTIFICATIONS Ljava/lang/String;
+	public static final field PHONE_NUMBERS Ljava/lang/String;
+	public static final field PHONE_STATE Ljava/lang/String;
+	public static final field RANGING Ljava/lang/String;
+	public static final field READ_MEDIA_AUDIO Ljava/lang/String;
+	public static final field READ_MEDIA_IMAGES Ljava/lang/String;
+	public static final field READ_MEDIA_VIDEO Ljava/lang/String;
+	public static final field READ_MEDIA_VISUAL Ljava/lang/String;
+	public static final field SEPARATOR Ljava/lang/String;
+	public static final field SMS_READ Ljava/lang/String;
+	public static final field SMS_RECEIVE Ljava/lang/String;
+	public static final field SMS_SEND Ljava/lang/String;
+	public static final field SPECIAL_PREFIX Ljava/lang/String;
+	public static final field STORAGE_READ Ljava/lang/String;
+	public static final field STORAGE_WRITE Ljava/lang/String;
+	public static final field UWB_RANGING Ljava/lang/String;
+}
+
+public final class io/github/vivekkumar9798/permission/strings/VRPermissionStrings {
+	public static final field INSTANCE Lio/github/vivekkumar9798/permission/strings/VRPermissionStrings;
+}
+
+public final class io/github/vivekkumar9798/permission/strings/VRPermissionStrings$Labels {
+	public static final field ACCESSIBILITY_SERVICE Ljava/lang/String;
+	public static final field ACTIVITY_RECOGNITION Ljava/lang/String;
+	public static final field ANSWER_PHONE_CALLS Ljava/lang/String;
+	public static final field BLUETOOTH_ADVERTISE Ljava/lang/String;
+	public static final field BLUETOOTH_CONNECT Ljava/lang/String;
+	public static final field BLUETOOTH_SCAN Ljava/lang/String;
+	public static final field BODY_SENSORS Ljava/lang/String;
+	public static final field BODY_SENSORS_BACKGROUND Ljava/lang/String;
+	public static final field CALENDAR_READ Ljava/lang/String;
+	public static final field CALENDAR_WRITE Ljava/lang/String;
+	public static final field CALL_LOG_READ Ljava/lang/String;
+	public static final field CALL_LOG_WRITE Ljava/lang/String;
+	public static final field CALL_PHONE Ljava/lang/String;
+	public static final field CAMERA Ljava/lang/String;
+	public static final field CONTACTS_READ Ljava/lang/String;
+	public static final field CONTACTS_WRITE Ljava/lang/String;
+	public static final field EXACT_ALARM Ljava/lang/String;
+	public static final field FULL_SCREEN_INTENT Ljava/lang/String;
+	public static final field GET_ACCOUNTS Ljava/lang/String;
+	public static final field IGNORE_BATTERY_OPTIMIZATIONS Ljava/lang/String;
+	public static final field INSTALL_PACKAGES Ljava/lang/String;
+	public static final field INSTANCE Lio/github/vivekkumar9798/permission/strings/VRPermissionStrings$Labels;
+	public static final field LOCAL_NETWORK Ljava/lang/String;
+	public static final field LOCATION_BACKGROUND Ljava/lang/String;
+	public static final field LOCATION_COARSE Ljava/lang/String;
+	public static final field LOCATION_FINE Ljava/lang/String;
+	public static final field MANAGE_ALL_FILES Ljava/lang/String;
+	public static final field MEDIA_LOCATION Ljava/lang/String;
+	public static final field MICROPHONE Ljava/lang/String;
+	public static final field MMS_RECEIVE Ljava/lang/String;
+	public static final field NEARBY_WIFI_DEVICES Ljava/lang/String;
+	public static final field NOTIFICATIONS Ljava/lang/String;
+	public static final field NOTIFICATION_LISTENER Ljava/lang/String;
+	public static final field NOTIFICATION_POLICY Ljava/lang/String;
+	public static final field OVERLAY Ljava/lang/String;
+	public static final field PHONE_NUMBERS Ljava/lang/String;
+	public static final field PHONE_STATE Ljava/lang/String;
+	public static final field RANGING Ljava/lang/String;
+	public static final field READ_MEDIA_AUDIO Ljava/lang/String;
+	public static final field READ_MEDIA_IMAGES Ljava/lang/String;
+	public static final field READ_MEDIA_VIDEO Ljava/lang/String;
+	public static final field READ_MEDIA_VISUAL Ljava/lang/String;
+	public static final field SMS_READ Ljava/lang/String;
+	public static final field SMS_RECEIVE Ljava/lang/String;
+	public static final field SMS_SEND Ljava/lang/String;
+	public static final field STORAGE_READ Ljava/lang/String;
+	public static final field STORAGE_WRITE Ljava/lang/String;
+	public static final field USAGE_STATS Ljava/lang/String;
+	public static final field UWB_RANGING Ljava/lang/String;
+	public static final field WRITE_SETTINGS Ljava/lang/String;
+}
+
+public final class io/github/vivekkumar9798/permission/strings/VRPermissionStrings$Messages {
+	public static final field BLANK_MANIFEST_PERMISSION Ljava/lang/String;
+	public static final field BUILDER_NO_LISTENER Ljava/lang/String;
+	public static final field BUILDER_NO_PERMISSIONS Ljava/lang/String;
+	public static final field EMPTY_REQUEST Ljava/lang/String;
+	public static final field FLOW_ALREADY_RUNNING Ljava/lang/String;
+	public static final field INSTANCE Lio/github/vivekkumar9798/permission/strings/VRPermissionStrings$Messages;
+	public static final field INVALID_STRING_RES Ljava/lang/String;
+	public static final field INVALID_TAG Ljava/lang/String;
+	public static final field LOG_TAG Ljava/lang/String;
+	public static final field MAX_RETRIES_LIMIT I
+	public static final field RUNTIME_LAUNCHER_NOT_READY Ljava/lang/String;
+	public static final field SETTINGS_LAUNCHER_NOT_READY Ljava/lang/String;
+	public static final field WITH_CONTEXT_NOT_ACTIVITY Ljava/lang/String;
+	public final fun effect (Ljava/lang/Object;)Ljava/lang/String;
+	public final fun finished (Ljava/lang/Object;)Ljava/lang/String;
+	public final fun invalidComponent (Ljava/lang/String;)Ljava/lang/String;
+	public final fun invalidMaxRetries (I)Ljava/lang/String;
+	public final fun noActivity (Ljava/lang/Object;)Ljava/lang/String;
+	public final fun notAllowed (Ljava/lang/Object;)Ljava/lang/String;
+	public final fun notDeclared (Ljava/lang/Object;)Ljava/lang/String;
+	public final fun requestAfterStateSaved (Ljava/lang/Object;)Ljava/lang/String;
+	public final fun runtimeLaunchFailed (Ljava/lang/Throwable;)Ljava/lang/String;
+	public final fun specialNotRuntime (Ljava/lang/String;Ljava/lang/Object;)Ljava/lang/String;
+	public final fun start (Ljava/lang/Object;)Ljava/lang/String;
+}
+
+public final class io/github/vivekkumar9798/permission/strings/VRPermissionStrings$PolicySummaries {
+	public static final field ACCESSIBILITY Ljava/lang/String;
+	public static final field ALL_FILES_ACCESS Ljava/lang/String;
+	public static final field BACKGROUND_LOCATION Ljava/lang/String;
+	public static final field BATTERY_OPTIMIZATION Ljava/lang/String;
+	public static final field EXACT_ALARM Ljava/lang/String;
+	public static final field FULL_SCREEN_INTENT Ljava/lang/String;
+	public static final field HEALTH Ljava/lang/String;
+	public static final field INSTALL_PACKAGES Ljava/lang/String;
+	public static final field INSTANCE Lio/github/vivekkumar9798/permission/strings/VRPermissionStrings$PolicySummaries;
+	public static final field LOCAL_NETWORK Ljava/lang/String;
+	public static final field NONE Ljava/lang/String;
+	public static final field PHOTO_VIDEO Ljava/lang/String;
+	public static final field SENSITIVE_ACCESS Ljava/lang/String;
+	public static final field SMS_CALL_LOG Ljava/lang/String;
+}
+
+public final class io/github/vivekkumar9798/permission/strings/VRPermissionStrings$PolicyUrls {
+	public static final field ACCESSIBILITY Ljava/lang/String;
+	public static final field ALL_FILES_ACCESS Ljava/lang/String;
+	public static final field BACKGROUND_LOCATION Ljava/lang/String;
+	public static final field BATTERY_OPTIMIZATION Ljava/lang/String;
+	public static final field EXACT_ALARM Ljava/lang/String;
+	public static final field FULL_SCREEN_INTENT Ljava/lang/String;
+	public static final field HEALTH Ljava/lang/String;
+	public static final field INSTALL_PACKAGES Ljava/lang/String;
+	public static final field INSTANCE Lio/github/vivekkumar9798/permission/strings/VRPermissionStrings$PolicyUrls;
+	public static final field LOCAL_NETWORK Ljava/lang/String;
+	public static final field PHOTO_VIDEO Ljava/lang/String;
+	public static final field SENSITIVE_ACCESS Ljava/lang/String;
+	public static final field SMS_CALL_LOG Ljava/lang/String;
+}
+
+public final class io/github/vivekkumar9798/permission/ui/AlertDialogPermissionUi : io/github/vivekkumar9798/permission/ui/PermissionUi {
+	public fun <init> ()V
+	public fun <init> (I)V
+	public synthetic fun <init> (IILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun show (Landroid/app/Activity;Lio/github/vivekkumar9798/permission/ui/PermissionPrompt;Lio/github/vivekkumar9798/permission/ui/PromptCallback;)Lio/github/vivekkumar9798/permission/ui/PromptHandle;
+}
+
+public final class io/github/vivekkumar9798/permission/ui/PermissionIcons {
+	public static final field INSTANCE Lio/github/vivekkumar9798/permission/ui/PermissionIcons;
+	public final fun iconFor (Lio/github/vivekkumar9798/permission/model/Permission;)I
+	public final fun iconFor (Lio/github/vivekkumar9798/permission/ui/PermissionPrompt;)I
+}
+
+public abstract class io/github/vivekkumar9798/permission/ui/PermissionPrompt {
+	public abstract fun getPermissions ()Ljava/util/List;
+	public abstract fun getTexts ()Lio/github/vivekkumar9798/permission/model/PermissionTexts;
+}
+
+public final class io/github/vivekkumar9798/permission/ui/PermissionPrompt$Denied : io/github/vivekkumar9798/permission/ui/PermissionPrompt {
+	public fun <init> (Ljava/util/List;Lio/github/vivekkumar9798/permission/model/PermissionTexts;ZZ)V
+	public final fun component1 ()Ljava/util/List;
+	public final fun component2 ()Lio/github/vivekkumar9798/permission/model/PermissionTexts;
+	public final fun component3 ()Z
+	public final fun component4 ()Z
+	public final fun copy (Ljava/util/List;Lio/github/vivekkumar9798/permission/model/PermissionTexts;ZZ)Lio/github/vivekkumar9798/permission/ui/PermissionPrompt$Denied;
+	public static synthetic fun copy$default (Lio/github/vivekkumar9798/permission/ui/PermissionPrompt$Denied;Ljava/util/List;Lio/github/vivekkumar9798/permission/model/PermissionTexts;ZZILjava/lang/Object;)Lio/github/vivekkumar9798/permission/ui/PermissionPrompt$Denied;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCanRetry ()Z
+	public fun getPermissions ()Ljava/util/List;
+	public final fun getShowSettingsButton ()Z
+	public fun getTexts ()Lio/github/vivekkumar9798/permission/model/PermissionTexts;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/vivekkumar9798/permission/ui/PermissionPrompt$PermanentlyDenied : io/github/vivekkumar9798/permission/ui/PermissionPrompt {
+	public fun <init> (Ljava/util/List;Lio/github/vivekkumar9798/permission/model/PermissionTexts;Z)V
+	public final fun component1 ()Ljava/util/List;
+	public final fun component2 ()Lio/github/vivekkumar9798/permission/model/PermissionTexts;
+	public final fun component3 ()Z
+	public final fun copy (Ljava/util/List;Lio/github/vivekkumar9798/permission/model/PermissionTexts;Z)Lio/github/vivekkumar9798/permission/ui/PermissionPrompt$PermanentlyDenied;
+	public static synthetic fun copy$default (Lio/github/vivekkumar9798/permission/ui/PermissionPrompt$PermanentlyDenied;Ljava/util/List;Lio/github/vivekkumar9798/permission/model/PermissionTexts;ZILjava/lang/Object;)Lio/github/vivekkumar9798/permission/ui/PermissionPrompt$PermanentlyDenied;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getPermissions ()Ljava/util/List;
+	public final fun getShowSettingsButton ()Z
+	public fun getTexts ()Lio/github/vivekkumar9798/permission/model/PermissionTexts;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/vivekkumar9798/permission/ui/PermissionPrompt$Rationale : io/github/vivekkumar9798/permission/ui/PermissionPrompt {
+	public fun <init> (Ljava/util/List;Lio/github/vivekkumar9798/permission/model/PermissionTexts;)V
+	public final fun component1 ()Ljava/util/List;
+	public final fun component2 ()Lio/github/vivekkumar9798/permission/model/PermissionTexts;
+	public final fun copy (Ljava/util/List;Lio/github/vivekkumar9798/permission/model/PermissionTexts;)Lio/github/vivekkumar9798/permission/ui/PermissionPrompt$Rationale;
+	public static synthetic fun copy$default (Lio/github/vivekkumar9798/permission/ui/PermissionPrompt$Rationale;Ljava/util/List;Lio/github/vivekkumar9798/permission/model/PermissionTexts;ILjava/lang/Object;)Lio/github/vivekkumar9798/permission/ui/PermissionPrompt$Rationale;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getPermissions ()Ljava/util/List;
+	public fun getTexts ()Lio/github/vivekkumar9798/permission/model/PermissionTexts;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/vivekkumar9798/permission/ui/PermissionPrompt$SettingsRequired : io/github/vivekkumar9798/permission/ui/PermissionPrompt {
+	public fun <init> (Ljava/util/List;Lio/github/vivekkumar9798/permission/model/PermissionTexts;)V
+	public final fun component1 ()Ljava/util/List;
+	public final fun component2 ()Lio/github/vivekkumar9798/permission/model/PermissionTexts;
+	public final fun copy (Ljava/util/List;Lio/github/vivekkumar9798/permission/model/PermissionTexts;)Lio/github/vivekkumar9798/permission/ui/PermissionPrompt$SettingsRequired;
+	public static synthetic fun copy$default (Lio/github/vivekkumar9798/permission/ui/PermissionPrompt$SettingsRequired;Ljava/util/List;Lio/github/vivekkumar9798/permission/model/PermissionTexts;ILjava/lang/Object;)Lio/github/vivekkumar9798/permission/ui/PermissionPrompt$SettingsRequired;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getPermissions ()Ljava/util/List;
+	public fun getTexts ()Lio/github/vivekkumar9798/permission/model/PermissionTexts;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class io/github/vivekkumar9798/permission/ui/PermissionUi {
+	public abstract fun show (Landroid/app/Activity;Lio/github/vivekkumar9798/permission/ui/PermissionPrompt;Lio/github/vivekkumar9798/permission/ui/PromptCallback;)Lio/github/vivekkumar9798/permission/ui/PromptHandle;
+}
+
+public abstract interface class io/github/vivekkumar9798/permission/ui/PromptCallback {
+	public abstract fun cancel ()V
+	public abstract fun openSettings ()V
+	public abstract fun proceed ()V
+}
+
+public final class io/github/vivekkumar9798/permission/ui/PromptDefaults {
+	public static final field INSTANCE Lio/github/vivekkumar9798/permission/ui/PromptDefaults;
+	public static final fun labels (Landroid/content/Context;Lio/github/vivekkumar9798/permission/ui/PermissionPrompt;)Ljava/lang/String;
+	public static final fun labels (Lio/github/vivekkumar9798/permission/ui/PermissionPrompt;)Ljava/lang/String;
+	public static final fun message (Landroid/content/Context;Lio/github/vivekkumar9798/permission/ui/PermissionPrompt;)Ljava/lang/CharSequence;
+	public static final fun negative (Landroid/content/Context;Lio/github/vivekkumar9798/permission/ui/PermissionPrompt;)Ljava/lang/CharSequence;
+	public static final fun onPositive (Lio/github/vivekkumar9798/permission/ui/PermissionPrompt;Lio/github/vivekkumar9798/permission/ui/PromptCallback;)V
+	public static final fun positive (Landroid/content/Context;Lio/github/vivekkumar9798/permission/ui/PermissionPrompt;)Ljava/lang/CharSequence;
+	public static final fun settings (Landroid/content/Context;Lio/github/vivekkumar9798/permission/ui/PermissionPrompt;)Ljava/lang/CharSequence;
+	public static final fun title (Landroid/content/Context;Lio/github/vivekkumar9798/permission/ui/PermissionPrompt;)Ljava/lang/CharSequence;
+}
+
+public abstract interface class io/github/vivekkumar9798/permission/ui/PromptHandle {
+	public static final field Companion Lio/github/vivekkumar9798/permission/ui/PromptHandle$Companion;
+	public abstract fun dismiss ()V
+}
+
+public final class io/github/vivekkumar9798/permission/ui/PromptHandle$Companion {
+	public final fun getNONE ()Lio/github/vivekkumar9798/permission/ui/PromptHandle;
+}
+

@@ -2,7 +2,7 @@ package io.github.vivekkumar9798.permission.model
 
 import io.github.vivekkumar9798.permission.strings.VRPermissionStrings
 
-data class PermissionTexts(
+public data class PermissionTexts(
     val title: CharSequence? = null,
     val message: CharSequence? = null,
 
@@ -13,7 +13,7 @@ data class PermissionTexts(
     val settingsButton: CharSequence? = null,
 )
 
-enum class RationalePolicy {
+public enum class RationalePolicy {
     WHEN_SYSTEM_SUGGESTS,
 
     ALWAYS,
@@ -21,7 +21,7 @@ enum class RationalePolicy {
     NEVER,
 }
 
-data class PermissionOptions(
+public data class PermissionOptions(
     val rationale: PermissionTexts? = null,
     val denied: PermissionTexts? = null,
     val permanentlyDenied: PermissionTexts? = null,
@@ -40,10 +40,10 @@ data class PermissionOptions(
     internal val effectivePermanentlyDenied: PermissionTexts? get() = permanentlyDenied ?: denied
     internal val effectiveSettingsRationale: PermissionTexts? get() = settingsRationale ?: rationale
 
-    companion object {
-        val DEFAULT = PermissionOptions()
+    public companion object {
+        public val DEFAULT: PermissionOptions = PermissionOptions()
 
-        val WITH_DEFAULT_PROMPTS = PermissionOptions(
+        public val WITH_DEFAULT_PROMPTS: PermissionOptions = PermissionOptions(
             rationale = PermissionTexts(),
             denied = PermissionTexts(),
             permanentlyDenied = PermissionTexts(),
@@ -52,7 +52,7 @@ data class PermissionOptions(
     }
 }
 
-data class PermissionRequest(
+public data class PermissionRequest(
     val permissions: List<Permission>,
     val options: PermissionOptions = PermissionOptions.DEFAULT,
     val tag: String? = null,

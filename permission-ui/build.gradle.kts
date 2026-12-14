@@ -49,6 +49,7 @@ android {
 
 
 kotlin {
+    explicitApi()
     coreLibrariesVersion = libs.versions.libKotlin.get()
     compilerOptions {
         languageVersion.set(org.jetbrains.kotlin.gradle.dsl.KotlinVersion.KOTLIN_2_1)
