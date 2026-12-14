@@ -317,6 +317,26 @@ VRPermission.with(this)
 - `VRPermission.logger = PermissionLogger.LOGCAT` logs each step of a flow.
 - `VRPermission.resetHistory(context)` clears the stored request history, which is useful in tests.
 
+### Analytics
+
+Set `VRPermission.eventListener` once, for example in `Application.onCreate`, to learn where users drop off:
+
+```kotlin
+VRPermission.eventListener = PermissionEventListener { event ->
+    val name = event.permissions.joinToString { it.id }
+    when (event) {
+        is PermissionEvent.RequestStarted -> analytics.log("perm_start", name, event.tag)
+        is PermissionEvent.PromptShown -> analytics.log("perm_prompt", name, event.prompt::class.simpleName)
+        is PermissionEvent.PromptAnswered -> analytics.log("perm_answer", name, event.answer.name)
+        is PermissionEvent.SystemDialogShown -> analytics.log("perm_system_dialog", name, event.tag)
+        is PermissionEvent.SettingsOpened -> analytics.log("perm_settings", name, event.settingsAction)
+        is PermissionEvent.RequestFinished -> analytics.log("perm_done", name, event.result.allGranted.toString())
+    }
+}
+```
+
+Every request, from Activities, Fragments, coroutines, the builder or Compose, sends these events on the main thread. Each one carries the permissions and the request's `tag`, so you can tell features apart. If the listener throws, the error is logged and the flow goes on.
+
 ## Manifest
 
 Declare every permission you request, exactly as you would without this library. A missing declaration is reported as `Unavailable(NOT_DECLARED)`, not as a denial. This makes the mistake visible in development, while TedPermission reported it as a plain denial. For restricted permissions, read [docs/PLAY_POLICY.md](docs/PLAY_POLICY.md) before you declare them.

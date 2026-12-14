@@ -11,9 +11,11 @@ import io.github.vivekkumar9798.permission.engine.Phase
 import io.github.vivekkumar9798.permission.engine.PermissionFlowEngine
 import io.github.vivekkumar9798.permission.engine.PromptDecision
 import io.github.vivekkumar9798.permission.model.Permission
+import io.github.vivekkumar9798.permission.model.PermissionEvent
 import io.github.vivekkumar9798.permission.model.PermissionRequest
 import io.github.vivekkumar9798.permission.model.PermissionResult
 import io.github.vivekkumar9798.permission.model.PermissionStatus
+import io.github.vivekkumar9798.permission.model.PromptAnswer
 import io.github.vivekkumar9798.permission.model.UnavailableReason
 import io.github.vivekkumar9798.permission.platform.AndroidPermissionEnvironment
 import io.github.vivekkumar9798.permission.platform.FlowBundles
@@ -61,6 +63,7 @@ public class PermissionFlowController(
         request.permissions.distinct()
             .filter { (engine.evaluate(it) as? PermissionStatus.Unavailable)?.reason == UnavailableReason.NOT_DECLARED }
             .forEach { Log.w(VRPermissionStrings.Messages.LOG_TAG, VRPermissionStrings.Messages.notDeclared(it)) }
+        VRPermission.emit { PermissionEvent.RequestStarted(request.permissions, request.tag) }
         execute(engine.start(request))
     }
 
@@ -87,6 +90,7 @@ public class PermissionFlowController(
         if (id != null && RuntimeRequestGate.isWaiting(id)) RuntimeRequestGate.release(id)
         if (outstanding != null) draining = true
         val result = engine.cancel()?.result
+        result?.let(::emitFinished)
         host.onStateChanged()
         return result
     }
@@ -143,6 +147,7 @@ public class PermissionFlowController(
             is Effect.ShowPrompt -> showPrompt(effect.prompt)
             is Effect.Finish -> {
                 promptToken = null
+                emitFinished(effect.result)
                 host.onStateChanged()
                 host.onFinished(effect.result)
                 return
@@ -163,13 +168,17 @@ public class PermissionFlowController(
                 outstanding = Outstanding.RUNTIME
                 outstandingId = id
                 host.launchRuntime(manifestPermissions.toTypedArray())
+                VRPermission.emit { PermissionEvent.SystemDialogShown(requestPermissions(), currentRequest?.tag, manifestPermissions) }
                 host.onStateChanged()
             } catch (e: RuntimeException) {
                 VRPermission.log { VRPermissionStrings.Messages.runtimeLaunchFailed(e) }
                 outstanding = null
                 outstandingId = null
                 RuntimeRequestGate.release(id)
-                engine.cancel()?.let { host.onFinished(it.result) }
+                engine.cancel()?.let {
+                    emitFinished(it.result)
+                    host.onFinished(it.result)
+                }
             }
         }
     }
@@ -179,6 +188,7 @@ public class PermissionFlowController(
             try {
                 outstanding = Outstanding.SETTINGS
                 host.launchSettings(intent)
+                VRPermission.emit { PermissionEvent.SettingsOpened(requestPermissions(), currentRequest?.tag, intent.action) }
                 return
             } catch (e: RuntimeException) {
                 outstanding = null
@@ -199,10 +209,24 @@ public class PermissionFlowController(
             private fun answer(decision: PromptDecision) {
                 if (promptToken !== token) return
                 promptToken = null
+                VRPermission.emit { PermissionEvent.PromptAnswered(prompt.permissions, currentRequest?.tag, prompt, decision.toAnswer()) }
                 host.dismissPrompt()
                 execute(engine.onPromptDecision(decision))
             }
         })
+        VRPermission.emit { PermissionEvent.PromptShown(prompt.permissions, currentRequest?.tag, prompt) }
+    }
+
+    private fun requestPermissions(): List<Permission> = currentRequest?.permissions.orEmpty()
+
+    private fun emitFinished(result: PermissionResult) {
+        VRPermission.emit { PermissionEvent.RequestFinished(result.statuses.keys.toList(), result.tag, result) }
+    }
+
+    private fun PromptDecision.toAnswer(): PromptAnswer = when (this) {
+        PromptDecision.PROCEED -> PromptAnswer.PROCEED
+        PromptDecision.OPEN_SETTINGS -> PromptAnswer.OPEN_SETTINGS
+        PromptDecision.CANCEL -> PromptAnswer.CANCEL
     }
 
     private companion object {
