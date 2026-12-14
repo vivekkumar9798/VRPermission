@@ -1,6 +1,7 @@
 plugins {
     alias(libs.plugins.android.library)
     `maven-publish`
+    alias(libs.plugins.dokka)
 }
 
 android {
@@ -39,6 +40,7 @@ android {
         unitTests {
             isIncludeAndroidResources = true
             isReturnDefaultValues = true
+            all { it.systemProperty("updateLintTable", project.hasProperty("updateLintTable").toString()) }
         }
     }
     compileOptions {
@@ -59,6 +61,8 @@ kotlin {
 }
 
 dependencies {
+    // Only the checks jar: lint already provides the Kotlin standard library at runtime.
+    lintPublish(project(":permission-lint")) { isTransitive = false }
     api(libs.lib.fragment)
     api(libs.lib.activity)
     api(libs.lib.coroutines.android)

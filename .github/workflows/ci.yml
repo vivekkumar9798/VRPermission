@@ -27,7 +27,7 @@ jobs:
         uses: gradle/actions/setup-gradle@v5
 
       - name: Unit tests
-        run: ./gradlew :permission:testDebugUnitTest :permission-ui:testDebugUnitTest :permission-compose:testDebugUnitTest
+        run: ./gradlew :permission:testDebugUnitTest :permission-ui:testDebugUnitTest :permission-compose:testDebugUnitTest :permission-lint:test
 
       - name: Public API check
         run: ./gradlew apiCheck

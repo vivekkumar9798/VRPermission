@@ -140,5 +140,7 @@ public object VRPermissionStrings {
         public fun requestAfterStateSaved(request: Any?): String = "request after state was saved, reporting failure: $request"
 
         public fun finished(result: Any?): String = "finished $result"
+
+        public fun eventListenerFailed(error: Throwable): String = "eventListener threw, ignoring it: $error"
     }
 }

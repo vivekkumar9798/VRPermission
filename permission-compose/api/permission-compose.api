@@ -1,3 +1,13 @@
+public final class io/github/vivekkumar9798/permission/compose/BindPermissionRequesterKt {
+	public static final fun BindPermissionRequester (Lio/github/vivekkumar9798/permission/core/PermissionRequester;Lkotlin/jvm/functions/Function4;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class io/github/vivekkumar9798/permission/compose/ComposableSingletons$BindPermissionRequesterKt {
+	public static final field INSTANCE Lio/github/vivekkumar9798/permission/compose/ComposableSingletons$BindPermissionRequesterKt;
+	public fun <init> ()V
+	public final fun getLambda$989232310$permission_compose ()Lkotlin/jvm/functions/Function4;
+}
+
 public final class io/github/vivekkumar9798/permission/compose/ComposableSingletons$PermissionPromptsKt {
 	public static final field INSTANCE Lio/github/vivekkumar9798/permission/compose/ComposableSingletons$PermissionPromptsKt;
 	public fun <init> ()V

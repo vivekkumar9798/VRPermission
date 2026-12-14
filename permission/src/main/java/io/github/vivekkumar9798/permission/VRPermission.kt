@@ -17,6 +17,8 @@ import io.github.vivekkumar9798.permission.engine.SettingsTarget
 import io.github.vivekkumar9798.permission.engine.StatusEvaluator
 import io.github.vivekkumar9798.permission.model.ApiLevel
 import io.github.vivekkumar9798.permission.model.Permission
+import io.github.vivekkumar9798.permission.model.PermissionEvent
+import io.github.vivekkumar9798.permission.model.PermissionEventListener
 import io.github.vivekkumar9798.permission.model.PermissionStatus
 import io.github.vivekkumar9798.permission.platform.AndroidPermissionEnvironment
 import io.github.vivekkumar9798.permission.platform.PermissionHistoryStore
@@ -49,9 +51,25 @@ public object VRPermission {
     @Volatile
     public var logger: PermissionLogger = PermissionLogger.NONE
 
+    /** Receives a [PermissionEvent] at each step of every request, for analytics. */
+    @JvmStatic
+    @Volatile
+    public var eventListener: PermissionEventListener = PermissionEventListener.NONE
+
     internal inline fun log(message: () -> String) {
         val current = logger
         if (current !== PermissionLogger.NONE) current.log(message())
+    }
+
+    /** A failing listener is logged and ignored, so analytics can never break a permission flow. */
+    internal inline fun emit(event: () -> PermissionEvent) {
+        val current = eventListener
+        if (current === PermissionEventListener.NONE) return
+        try {
+            current.onEvent(event())
+        } catch (e: RuntimeException) {
+            Log.w(VRPermissionStrings.Messages.LOG_TAG, VRPermissionStrings.Messages.eventListenerFailed(e))
+        }
     }
 
     @JvmStatic
