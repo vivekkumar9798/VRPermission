@@ -290,6 +290,38 @@ PermissionPrompts(state) { prompt, callback ->
 }
 ```
 
+## From a ViewModel
+
+A ViewModel has no Activity, so it cannot show the system dialog itself. `PermissionRequester` lets it ask anyway: the ViewModel suspends on `request(...)`, and the screen runs the request.
+
+```kotlin
+class ScanViewModel(app: Application) : AndroidViewModel(app) {
+    val permissions = PermissionRequester(app, watched = listOf(Permission.CAMERA))
+
+    fun onScanClicked() = viewModelScope.launch {
+        val result = permissions.request(Permission.CAMERA, PermissionOptions.WITH_DEFAULT_PROMPTS, tag = "scan")
+        if (result.allGranted) startScanning()
+    }
+}
+```
+
+Bind it once in the screen:
+
+```kotlin
+// Activity or Fragment, in onCreate
+viewModel.permissions.bind(this)
+
+// Compose
+BindPermissionRequester(viewModel.permissions)
+val statuses by viewModel.permissions.statuses.collectAsState()
+```
+
+- A request made while no screen is bound waits until one is.
+- A request that is running when the screen rotates goes on, and its result still reaches the ViewModel.
+- Cancelling the coroutine, for example when the ViewModel is cleared, cancels the request.
+- `statuses` holds the status of each `watched` permission. It updates after each request and whenever a bound screen resumes, so changes made in Settings show up.
+- The Compose binder runs requests one at a time. It takes an optional `prompt` lambda, like `PermissionPrompts`, for your own prompt design.
+
 ## TedPermission-style builder
 
 Code that uses TedPermission can switch with very few changes. See [docs/MIGRATION_FROM_TEDPERMISSION.md](docs/MIGRATION_FROM_TEDPERMISSION.md).

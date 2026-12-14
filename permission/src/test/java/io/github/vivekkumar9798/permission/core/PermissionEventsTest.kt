@@ -17,6 +17,7 @@ import io.github.vivekkumar9798.permission.model.PromptAnswer
 import io.github.vivekkumar9798.permission.model.RationalePolicy
 import io.github.vivekkumar9798.permission.platform.ManifestDeclarations
 import io.github.vivekkumar9798.permission.platform.PermissionHistoryStore
+import io.github.vivekkumar9798.permission.platform.RuntimeRequestGate
 import io.github.vivekkumar9798.permission.ui.PermissionPrompt
 import io.github.vivekkumar9798.permission.ui.PromptCallback
 import org.junit.After
@@ -42,6 +43,8 @@ class PermissionEventsTest {
             arrayOf(Manifest.permission.CAMERA, Manifest.permission.SYSTEM_ALERT_WINDOW)
         ManifestDeclarations.resetForTests()
         PermissionHistoryStore(app).clearAll()
+        // The gate is process-wide; a system dialog left open by another test would hold it.
+        RuntimeRequestGate.reset()
         VRPermission.eventListener = PermissionEventListener { events += it }
         controller = PermissionFlowController(app, { null }, host)
     }
